@@ -11,3 +11,8 @@ go.sum
 
 # Generated YAML/SQL we'd rather not touch.
 sqlc/
+
+# Vendored agent skill (impeccable).
+.claude/skills/
+.claude/agents/
+.agents/skills/
