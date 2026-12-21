@@ -21,21 +21,26 @@
 	function showLinkModal(url) {
 		const dialog = document.createElement('dialog');
 		dialog.className = 'modal';
+		dialog.setAttribute('aria-labelledby', 'calendar-url-title');
+		dialog.setAttribute('aria-describedby', 'calendar-url-desc');
 		dialog.innerHTML = `
-			<div class="modal-box max-w-lg">
-				<h3 class="font-bold text-lg mb-2">Calendar Link Created</h3>
-				<p class="text-sm text-base-content/70 mb-4">Add this URL to your calendar app (Google Calendar → "From URL", Apple Calendar → "New Calendar Subscription", etc.) — it stays in sync as new matches are scheduled.</p>
-				<input type="text" readonly class="input input-bordered w-full font-mono text-xs" id="calendar-url-input">
+			<div class="modal-box">
+				<h2 class="hud-display text-lg mb-2" id="calendar-url-title">Calendar Link Created</h2>
+				<p class="text-sm text-base-content/80 mb-4" id="calendar-url-desc">Add this URL to your calendar app (Google Calendar → "From URL", Apple Calendar → "New Calendar Subscription", etc.) — it stays in sync as new matches are scheduled.</p>
+				<label class="hud-label block mb-1" for="calendar-url-input">Feed URL</label>
+				<div class="hud-input-wrap">
+					<input type="text" readonly class="hud-input hud-url-input" id="calendar-url-input">
+				</div>
 				<p class="text-xs mt-2 h-4" id="calendar-url-status" aria-live="polite"></p>
 				<div class="flex justify-end gap-2 mt-4">
-					<form method="dialog" class="contents">
+					<form method="dialog" style="display: contents">
 						<button type="submit" class="btn">Done</button>
 					</form>
 					<button type="button" class="btn btn-primary" id="calendar-url-copy">Copy</button>
 				</div>
 			</div>
 			<form method="dialog" class="modal-backdrop">
-				<button type="submit" aria-label="Close">close</button>
+				<button type="submit" tabindex="-1" aria-hidden="true">close</button>
 			</form>
 		`;
 		const input = dialog.querySelector('#calendar-url-input');
@@ -48,7 +53,7 @@
 
 		function setStatus(text, kind) {
 			status.textContent = text;
-			status.className = 'text-xs mt-2 h-4 ' + (kind === 'error' ? 'text-error' : 'text-success');
+			status.className = 'text-xs mt-2 h-4 ' + (kind === 'error' ? 'hud-text-error' : 'hud-text-ok');
 		}
 
 		copyBtn.addEventListener('click', async () => {
@@ -67,6 +72,10 @@
 		dialog.addEventListener('close', () => dialog.remove());
 		document.body.appendChild(dialog);
 		dialog.showModal();
+		// Land on the action the dialog exists for; Enter copies the link.
+		// Deferred: DaisyUI's .modal is still visibility:hidden for a frame
+		// after opening, and a hidden button can't take focus.
+		setTimeout(() => copyBtn.focus(), 50);
 	}
 
 	async function exportCalendarPayload(payload, button) {

@@ -53,10 +53,16 @@ func main() {
 	readMethods := []string{http.MethodGet, http.MethodHead}
 	router.Match(readMethods, "/static/*filepath", func(c *gin.Context) {
 		// Set proper MIME types for CSS and JS files
-		if strings.HasSuffix(c.Request.URL.Path, ".css") {
+		switch path := c.Request.URL.Path; {
+		case strings.HasSuffix(path, ".css"):
 			c.Header("Content-Type", "text/css; charset=utf-8")
-		} else if strings.HasSuffix(c.Request.URL.Path, ".js") {
+		case strings.HasSuffix(path, ".js"):
 			c.Header("Content-Type", "application/javascript; charset=utf-8")
+		case strings.HasPrefix(path, "/static/fonts/"):
+			// Embedded files carry no Last-Modified, so without this every page
+			// view would download the fonts again. Rename a font file if it ever
+			// changes; the old name stays cached for a year.
+			c.Header("Cache-Control", "public, max-age=31536000, immutable")
 		}
 		c.Request.URL.Path = strings.TrimPrefix(c.Request.URL.Path, "/static/")
 		fileServer.ServeHTTP(c.Writer, c.Request)

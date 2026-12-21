@@ -54,10 +54,11 @@ function bindCheckboxLabels(root) {
 	});
 }
 
-// Delegated handler for inline match expansion. The trigger lives inside
-// HUDMatchRow (`[data-match-toggle]`) and controls the sibling
-// `.hud-match-detail` panel. Delegation lets it work on server-rendered
-// fixtures, calendar day-modal content, and any future swap target.
+// Delegated handler for inline match expansion. The trigger is the row's
+// chevron <button data-match-toggle>; CSS stretches it over the whole row, so
+// a click anywhere on the row lands on it, and Enter/Space come free with the
+// native button. Delegation lets it work on server-rendered fixtures, calendar
+// day-modal content, and any future swap target.
 function toggleMatchDetail(trigger) {
 	const wrapper = trigger.closest('.hud-match-wrapper');
 	if (!wrapper) return;
@@ -68,20 +69,65 @@ function toggleMatchDetail(trigger) {
 	detail.hidden = isExpanded;
 }
 document.addEventListener('click', (e) => {
-	const trigger = e.target.closest('[data-match-toggle]');
+	let trigger = e.target.closest('[data-match-toggle]');
+	// Truncated names with a hover title sit above the stretched button so the
+	// tooltip still shows; a click on one still toggles its row.
+	if (!trigger && !e.target.closest('a, button')) {
+		trigger = e.target.closest('.hud-match')?.querySelector('[data-match-toggle]');
+	}
 	if (!trigger) return;
-	// Ignore clicks on links or other interactive children.
-	if (e.target.closest('a, button:not([data-match-toggle])')) return;
-	toggleMatchDetail(trigger);
-});
-document.addEventListener('keydown', (e) => {
-	if (e.key !== 'Enter' && e.key !== ' ') return;
-	const trigger = e.target.closest('[data-match-toggle]');
-	if (!trigger || trigger !== e.target) return;
-	e.preventDefault();
 	toggleMatchDetail(trigger);
 });
 
+// While a dialog-style overlay (Tune drawer, day modal) is open, everything
+// outside it is made inert so Tab can't wander behind it and screen readers
+// stay inside. The overlays live inside <main>, so this walks up from the
+// overlay and inerts the siblings at each level rather than <main> itself.
+window.setOverlayInert = function setOverlayInert(overlay, on) {
+	if (!overlay) return;
+	for (let node = overlay; node && node !== document.body; node = node.parentElement) {
+		const parent = node.parentElement;
+		if (!parent) break;
+		for (const sib of parent.children) {
+			if (sib === node || sib.tagName === 'SCRIPT' || sib.tagName === 'TEMPLATE') continue;
+			// Leave the overlay's own backdrop interactive so a click still closes it.
+			if (sib.classList.contains('hud-drawer-backdrop')) continue;
+			if (on) {
+				if (!sib.inert) {
+					sib.inert = true;
+					sib.dataset.overlayInert = '1';
+				}
+			} else if (sib.dataset.overlayInert === '1') {
+				sib.inert = false;
+				delete sib.dataset.overlayInert;
+			}
+		}
+	}
+};
+
+// Keep keyboard focus clear of the fixed navbar and sticky control bar
+// (WCAG 2.4.11). html's scroll-padding-top reserves their height, fed live
+// from the bar because its phone rows wrap. Browsers only scroll on focus
+// when the target is outside the viewport, so a control sitting just under
+// the bars needs a nudge; scrollIntoView honours the scroll padding.
+function keepFocusClearOfStickyBars() {
+	const root = document.documentElement;
+	const bar = document.querySelector('.hud-control-bar');
+	if (bar && typeof ResizeObserver !== 'undefined') {
+		new ResizeObserver(() => {
+			root.style.setProperty('--hud-bar-h', `${bar.offsetHeight}px`);
+		}).observe(bar);
+	}
+	document.addEventListener('focusin', (e) => {
+		const el = e.target;
+		if (!(el instanceof Element) || !el.matches(':focus-visible')) return;
+		if (el.closest('.navbar, .hud-control-bar, .hud-drawer, .hud-cal-modal, dialog')) return;
+		const clear = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+		if (el.getBoundingClientRect().top < clear) el.scrollIntoView({ block: 'nearest' });
+	});
+}
+
 document.addEventListener('DOMContentLoaded', () => {
 	bindCheckboxLabels(document);
+	keepFocusClearOfStickyBars();
 });

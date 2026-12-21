@@ -1,16 +1,46 @@
 // League/team names and image URLs come from the PandaScore API, so every
 // node below is built with DOM APIs (textContent, attributes) rather than
 // interpolated into innerHTML.
-function createItemIcon(src, alt, className) {
-	const DEFAULT_ITEM_LOGO = '/static/images/default-logo.png';
+const DEFAULT_ITEM_LOGO = '/static/images/default-logo.png';
+
+// The text a logo-less league or team shows in its tile, matching the match
+// rows: a team's acronym (4 characters at most), else the name's initials (3),
+// or a one-word name's first three letters ("LCK", not "L").
+function itemMonogram(item) {
+	const acronym = (item.acronym || '').trim().toUpperCase();
+	if (acronym) return Array.from(acronym).slice(0, 4).join('');
+	const words = (item.name || '').trim().toUpperCase().split(/\s+/).filter(Boolean);
+	if (words.length === 1) return Array.from(words[0]).slice(0, 3).join('');
+	return words
+		.map((word) => Array.from(word)[0])
+		.slice(0, 3)
+		.join('');
+}
+
+function createMonogram(item, className) {
+	const tile = document.createElement('span');
+	tile.className = `${className} item-icon-mono`;
+	tile.setAttribute('aria-hidden', 'true');
+	tile.textContent = itemMonogram(item);
+	return tile;
+}
+
+// The icon sits beside the item's name, so it is decorative (empty alt).
+// Without artwork (none, or it fails to load) a dropdown row gets a monogram
+// tile; a pill is too small for one to help, so it shows the name alone.
+function createItemIcon(item, className) {
+	const fallback = () => (className === 'item-icon' ? createMonogram(item, className) : null);
+	if (!item.image || item.image === DEFAULT_ITEM_LOGO) return fallback();
 	const img = document.createElement('img');
-	img.src = src || DEFAULT_ITEM_LOGO;
-	img.alt = alt;
+	img.src = item.image;
+	img.alt = '';
 	img.className = className;
 	img.addEventListener(
 		'error',
 		() => {
-			img.src = DEFAULT_ITEM_LOGO;
+			const tile = fallback();
+			if (tile) img.replaceWith(tile);
+			else img.remove();
 		},
 		{ once: true },
 	);
@@ -33,7 +63,7 @@ function createOptionItem(index, item, label, checked, onChange) {
 
 	const iconWrap = document.createElement('div');
 	iconWrap.className = 'item-icon-container';
-	iconWrap.appendChild(createItemIcon(item.image, item.name, 'item-icon'));
+	iconWrap.appendChild(createItemIcon(item, 'item-icon'));
 
 	const text = document.createElement('span');
 	text.className = 'text-sm';
@@ -54,12 +84,15 @@ function createSelectedBadge(variant, item, label, onRemove) {
 
 	const removeBtn = document.createElement('button');
 	removeBtn.type = 'button';
-	removeBtn.className = 'cursor-pointer leading-none opacity-70 hover:opacity-100';
+	// Styled in app.css (hud-pill-x): Tailwind never sees classes built in JS.
+	removeBtn.className = 'hud-pill-x';
 	removeBtn.setAttribute('aria-label', `Remove ${item.name}`);
-	removeBtn.textContent = '✕';
+	removeBtn.innerHTML =
+		'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true">' +
+		'<path stroke-linecap="square" d="M6 6l12 12M18 6L6 18"/></svg>';
 	removeBtn.addEventListener('click', onRemove);
 
-	badge.append(createItemIcon(item.image, item.name, 'item-icon-badge'), text, removeBtn);
+	badge.append(...[createItemIcon(item, 'item-icon-badge'), text, removeBtn].filter(Boolean));
 	return badge;
 }
 
@@ -499,13 +532,32 @@ function initGameSelection(gameId, storagePrefix) {
 			return rangeMap[tier] ?? tier;
 		}
 
+		// Spoken form of the same scale, so screen readers hear "S to B tier"
+		// instead of the raw slider number.
+		function getTierValueText(tier) {
+			const spoken = {
+				0: 'Off, only your leagues and teams',
+				1: 'S tier',
+				2: 'S and A tier',
+				3: 'S to B tier',
+				4: 'S to C tier',
+				5: 'S to D tier',
+			};
+			return spoken[tier] ?? String(tier);
+		}
+
+		function renderTier() {
+			tierValue.textContent = getTierLabel(maxTier);
+			tierSlider.setAttribute('aria-valuetext', getTierValueText(maxTier));
+		}
+
 		if (tierSlider && tierValue) {
 			tierSlider.value = maxTier;
-			tierValue.textContent = getTierLabel(maxTier);
+			renderTier();
 
 			tierSlider.addEventListener('input', (e) => {
 				maxTier = parseInt(e.target.value);
-				tierValue.textContent = getTierLabel(maxTier);
+				renderTier();
 				saveSelections();
 			});
 		}

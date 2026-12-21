@@ -56,8 +56,8 @@ keeps pulling in new matches that fit them. Free and open source (github.com/fei
   `/how-to-use`, `/about`, `POST /export`, plus JSON/HTMX endpoints under `/api/`.
 - Games covered include League of Legends, Counter-Strike, Dota 2, Valorant, Rocket League, Rainbow Six Siege,
   Mobile Legends, Overwatch, Call of Duty, and LoL: Wild Rift (logos in `static/images/`).
-- Filters: per-game leagues (searchable), teams, and minimum tier (Tier S top; "All" keeps qualifiers and lower
-  brackets).
+- Filters: per-game leagues (searchable), teams, and an auto-show tier slider (OFF, S, A, B, C, D) that adds
+  whole tiers on top of the league and team picks; S is the top tier, D pulls in the most.
 - **Spoiler-safe:** a hide-scores option exists and must be respected anywhere a result could leak.
 - Current stack: Go (gin) server, templ for HTML, HTMX partial swaps, Tailwind v4 + DaisyUI, Postgres (sqlc),
   Redis cache, Grafana telemetry. Not stated as a binding constraint.

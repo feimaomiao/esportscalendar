@@ -24,6 +24,11 @@ colors:
   status-final-green: "#22c55e"
   status-pending-amber: "#f59e0b"
   status-void-grey: "#9ca3af"
+  status-upcoming-blue-daylight: "#1d4ed8"
+  status-live-red-daylight: "#c81e1e"
+  status-final-green-daylight: "#166534"
+  status-pending-amber-daylight: "#92400e"
+  status-void-grey-daylight: "#4b5563"
   logo-plate: "#e8edf2"
   copied-lime: "#39ff14"
   game-lol-hextech: "#00d9ff"
@@ -231,9 +236,18 @@ never a theme's hex directly.
 
 ### Status code
 
-Fixed hex values that do not change with theme or game: **Upcoming Blue** (#3b82f6), **Live Red** (#ef4444),
-**Final Green** (#22c55e), **Pending Amber** (#f59e0b, awaiting result or postponed), **Void Grey** (#9ca3af,
-cancelled or forfeit). **Copied Lime** (#39ff14) flashes on a copy-to-clipboard button for confirmation only.
+Five fixed hues that never change with game, set as `--status-*` variables. Night Ops uses **Upcoming Blue**
+(#3b82f6), **Live Red** (#ef4444), **Final Green** (#22c55e), **Pending Amber** (#f59e0b, awaiting result or
+postponed), and **Void Grey** (#9ca3af, cancelled or forfeit). Daylight uses deeper shades of the same hues
+(#1d4ed8, #c81e1e, #166534, #92400e, #4b5563), because the Night Ops values fall to 2 to 3.4:1 on paper and
+the 11px chip text must clear 4.5:1 (WCAG 2.2 AA is a hard requirement). **Copied Lime** (#39ff14) flashes on a
+copy-to-clipboard button for confirmation only.
+
+### Muted text
+
+`--hud-muted` is `base-content` at 65%: the floor for secondary text (VS, meta rows, detail labels, weekday
+and week headers, out-of-month day numbers, played calendar chips). Quieter than that fails 4.5:1 on paper.
+Recede with this color, never with `opacity`, which compounds through nested elements.
 
 ### Game accents
 
@@ -265,7 +279,10 @@ times, and every number.
 **Body Font:** IBM Plex Sans (fallbacks system-ui, -apple-system, Segoe UI), with `"ss01"`, `"ss02"`, `"cv11"`
 on `body`. It carries paragraphs and explanatory sentences only.
 
-Both load from Google Fonts in `components/layout.templ`.
+Both are self-hosted variable fonts in `static/fonts/` (SIL OFL 1.1, licence files alongside): one file per
+subset covers every weight (Mono 400–800, Plex 400–700). `components/layout.templ` preloads the two latin
+files; latin-ext loads only when a page uses one of its characters. Font files are served with a one-year
+immutable cache, so a changed font needs a new file name.
 
 ### Hierarchy
 
@@ -279,7 +296,7 @@ Both load from Google Fonts in `components/layout.templ`.
 - **Data** (400, 0.8125rem, 0.02em, tabular numerals): Times, input text, alerts, dropdown items, match detail
   values.
 - **Control** (600, 0.72rem, uppercase, 0.08em): Tune, Today, game chips, calendar nav.
-- **Label** (500, 0.6875rem, uppercase, 0.18em, 55% opacity): Channel tags (`// channel.00`), bracketed
+- **Label** (500, 0.6875rem, uppercase, 0.18em, 70% opacity): Channel tags (`// channel.00`), bracketed
   context labels, status chips, the VS marker, weekday headers.
 
 ### Named Rules
@@ -300,8 +317,11 @@ it as a sentence, set it in Plex Sans sentence case. Never set a paragraph in mo
   meta).
 - **Calendar grid:** `2.5rem` week-number column plus 7 equal columns, 1px gaps over a hairline background so
   the gaps draw the rules. Cells are 6.5rem tall (4.5rem below 720px, with chip text hidden).
-- **Control bar:** sticky at `top: 4rem` under the navbar; chips scroll horizontally with edge-fade masks,
-  actions sit right behind a hairline divider.
+- **Control bar:** sticky at `top: 4rem` under the navbar, opaque `base-100` (only the navbar blurs). Chips
+  scroll horizontally with edge-fade masks, actions sit right behind a hairline divider. Below 640px the
+  chips wrap instead, icon-only, and the actions flow in after the last chip, so every game stays visible.
+  `html` reserves the navbar plus the bar's live height as `scroll-padding-top`, and focus that lands under
+  them is scrolled clear, so keyboard focus is never hidden behind the sticky stack.
 - **Spacing rhythm:** 0.25 / 0.5 / 0.75 / 1 / 1.25 / 1.5rem. Rows use 0.875rem block padding; modules 1rem.
 - **Breakpoints:** 640px (chips and buttons go icon-only, tighter card padding), 720px (match row and calendar
   reflow), 1024px (`lg`, navbar switches from hamburger to inline menu).
@@ -369,11 +389,14 @@ Crisp, flat, and confident; hover sharpens a ring or glow rather than lifting.
 
 - **Game chip** (`.hud-game-chip`, signature): a pill with logo, label, and a 6px state dot. On: border and
   dot in the game accent, 8% accent tint, dot ringed with a 3px halo. Off: 40% opacity, dashed border, 40%
-  saturation. Focus is a 2px outline in the game accent. Labels hide below 640px.
+  saturation. Focus is a 2px outline in the game accent. Below 640px the label is visually hidden (it stays
+  the accessible name) and the dot drops; on/off reads from the border and tint.
 - **Status chip** (`.hud-status`): fixed 7rem width so every state renders the same size, 1px border and dot
   in `currentColor`, label type. Live and ongoing dots blink.
 - **Selected item** (`.selected-items-container .badge`): mono uppercase, sunk background, 1px border in
   `currentColor` (primary for leagues, secondary for teams), small logo on a plate. They sit in a dashed tray.
+  An item with no artwork shows its name alone; in the search dropdown it gets a monogram tile (team acronym,
+  else league initials, or a one-word name's first three letters), the same treatment as match rows.
 
 ### Cards and Containers
 
@@ -381,18 +404,18 @@ Crisp, flat, and confident; hover sharpens a ring or glow rather than lifting.
   0.4s on load. Opens with a channel label row (`// channel.0N` left, `[ page ]` right) above the title.
 - **Game module** (`.hud-game-module`): sunk fill, hairline border, 3px primary left bar at 70%, a head row
   tinted 4% with a hairline underneath, 1rem body. Also used for the How to use steps.
-- **Collapse** (`.hud-collapse`): checkbox-driven disclosure with a mono uppercase title and a primary `+`/`−`;
-  content opens to a dashed top rule.
-- **Alert** (`.hud-alert`): border and 8% tint in the semantic color, text forced back to `base-content`, mono
-  data type, icon on the left.
+- **Collapse** (`.hud-collapse`): a native `<details>`/`<summary>` disclosure with a mono uppercase title and a
+  primary `+`/`−`; content opens to a dashed top rule.
+- **Alert** (`.hud-alert`): border and 8% tint in the semantic color, text forced back to `base-content` in the
+  body sans (alerts are sentences people read), icon on the left.
 
 ### Inputs
 
 - **Terminal input** (`.hud-input` in `.hud-input-wrap`): sunk fill, 15% hairline, a primary `>` prompt
   pseudo-element, primary caret. Focus swaps to a primary border, soft glow, and `base-100` fill; the default
   outline is removed in favor of that border and glow.
-- **Checkbox:** square, 2px corners, 35% border; checked fills primary with a glow and a mono `✕`. Focus is a
-  2px primary outline at 35%.
+- **Checkbox:** square, 2px corners, 35% border; checked fills primary with a glow and a drawn check mark (a
+  `✕` read as "off" beside a checked label). Focus is a 2px primary outline.
 - **Slider** (`.hud-slider`): flat 0.25rem track, a sharp 0.875 by 1.25rem primary thumb with glow, and mono
   tick labels below.
 - **Dropdown list:** absolute, `base-100`, 18% hairline, popover shadow, mono items that tint 10% primary on
@@ -411,7 +434,9 @@ Crisp, flat, and confident; hover sharpens a ring or glow rather than lifting.
 
 The broadcast lower-third. A `base-100` row with a 10% hairline and the 3px glowing game-accent bar on the
 left. Columns: a game pill (accent-tinted, logo on a plate), the matchup (team right-aligned, `VS` in label
-type, team left-aligned), time (date at 60%, hour in bold), the status chip, and a chevron. Hover tints the
+type, team left-aligned), time (date at 60%, hour in bold), the status chip, and a chevron. A team without
+artwork shows its acronym as a monogram tile; an undecided team shows an empty dashed tile. The chevron is the
+row's disclosure `<button>`, stretched over the row so a click anywhere toggles it. Hover tints the
 border toward the game accent. Live rows pulse their bar; finished, cancelled, and forfeit rows drop the bar to
 55%. Expanding (chevron rotates 180° and turns accent) reveals a detail panel with the same left bar at 60%
 and a grid of label/value cells. A dashed meta row can span the bottom.

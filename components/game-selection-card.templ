@@ -4,17 +4,17 @@ templ GameSelectionCard(option Option) {
 	<div class="hud-game-module" data-game-id={ option.ID }>
 		<div class="hud-game-module-head">
 			<span class="hud-logo hud-logo-lg">
-				<img src={ option.Logo } alt={ option.Label }/>
+				<img src={ option.Logo } alt=""/>
 			</span>
 			<div class="flex flex-col leading-tight">
 				<span class="hud-label">{ "// module" }</span>
-				<h4 class="hud-display text-lg">{ option.Label }</h4>
+				<h3 class="hud-display text-lg">{ option.Label }</h3>
 			</div>
 		</div>
 		<div class="hud-game-module-body">
 			<div class="flex justify-between items-center mb-2">
 				<span class="hud-label">{ "// selected leagues" }</span>
-				<button type="button" id={ "deselect-leagues-" + option.ID } class="hud-mono text-xs uppercase tracking-widest text-base-content/60 hover:text-primary transition-colors flex items-center gap-1">
+				<button type="button" id={ "deselect-leagues-" + option.ID } aria-label={ "Clear " + option.Label + " leagues" } class="hud-mono text-xs uppercase tracking-widest text-base-content/60 hover:text-primary transition-colors flex items-center gap-1">
 					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
 						<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
 					</svg>
@@ -32,6 +32,7 @@ templ GameSelectionCard(option Option) {
 							placeholder="type to search..."
 							class="hud-input"
 							autocomplete="off"
+							aria-label={ "Search " + option.Label + " leagues" }
 						/>
 					</div>
 					<div class="dropdown-menu" id={ "dropdown-menu-" + option.ID }>
@@ -48,7 +49,7 @@ templ GameSelectionCard(option Option) {
 			</div>
 			<div class="flex justify-between items-center mb-2 mt-4">
 				<span class="hud-label">{ "// selected teams" }</span>
-				<button type="button" id={ "deselect-teams-" + option.ID } class="hud-mono text-xs uppercase tracking-widest text-base-content/60 hover:text-secondary transition-colors flex items-center gap-1">
+				<button type="button" id={ "deselect-teams-" + option.ID } aria-label={ "Clear " + option.Label + " teams" } class="hud-mono text-xs uppercase tracking-widest text-base-content/60 hover:text-secondary transition-colors flex items-center gap-1">
 					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
 						<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
 					</svg>
@@ -66,6 +67,7 @@ templ GameSelectionCard(option Option) {
 							placeholder="type to search..."
 							class="hud-input"
 							autocomplete="off"
+							aria-label={ "Search " + option.Label + " teams" }
 						/>
 					</div>
 					<div class="dropdown-menu" id={ "dropdown-teams-menu-" + option.ID }>
@@ -84,11 +86,14 @@ templ GameSelectionCard(option Option) {
 				<div class="mb-2 flex items-center justify-between gap-2">
 					<div class="flex items-center gap-2">
 						<span class="hud-label">{ "// auto-show tier" }</span>
-						<div class="tooltip" data-tip="Selected leagues and teams always show, regardless of tier. This slider adds a shortcut for big tournaments: at S, also include any S-tier matches in this game (Worlds, MSI). Drag right to add A, B, C, D — each step pulls in the next quality tier. OFF disables the shortcut and trusts only your league/team picks.">
-							<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4 text-info cursor-help" aria-hidden="true">
-								<path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-							</svg>
+						<div class="tooltip" data-tip={ tierHelpText }>
+							<button type="button" class="hud-help-btn" aria-label="About auto-show tier" aria-describedby={ "tier-help-" + option.ID }>
+								<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4" aria-hidden="true">
+									<path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+								</svg>
+							</button>
 						</div>
+						<p id={ "tier-help-" + option.ID } class="sr-only">{ tierHelpText }</p>
 					</div>
 					<span class="hud-mono text-sm font-bold tracking-widest text-primary" id={ "tier-value-" + option.ID }>S–A</span>
 				</div>
@@ -99,9 +104,11 @@ templ GameSelectionCard(option Option) {
 					value="2"
 					class="hud-slider"
 					id={ "tier-slider-" + option.ID }
-					aria-label="Tier auto-include"
+					aria-label={ option.Label + " auto-show tier" }
+					aria-valuetext="S and A tier"
+					aria-describedby={ "tier-help-" + option.ID }
 				/>
-				<div class="hud-slider-ticks">
+				<div class="hud-slider-ticks" aria-hidden="true">
 					<span>OFF</span>
 					<span>S</span>
 					<span>A</span>
@@ -113,3 +120,7 @@ templ GameSelectionCard(option Option) {
 		</div>
 	</div>
 }
+
+// tierHelpText explains the auto-show tier slider. Shown as the help tooltip
+// and read to screen readers as the slider's description.
+const tierHelpText = "Selected leagues and teams always show, regardless of tier. This slider adds a shortcut for big tournaments: at S, also include any S-tier matches in this game (Worlds, MSI). Drag right to add A, B, C, D — each step pulls in the next quality tier. OFF disables the shortcut and trusts only your league/team picks."
