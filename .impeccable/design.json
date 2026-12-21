@@ -1,0 +1,555 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T07:34:34.613Z",
+  "title": "Design System: EsportsCalendar",
+  "extensions": {
+    "colorMeta": {
+      "daylight-paper": {
+        "role": "neutral",
+        "displayName": "Daylight Paper",
+        "canonical": "#f5f5f2",
+        "oklch": "oklch(96.9% 0.004 106.5)",
+        "tonalRamp": ["#0b0b0a", "#242423", "#40403e", "#5e5e5b", "#80807e", "#a5a5a2", "#cbcbc9", "#eeeeed"]
+      },
+      "daylight-paper-sunk": {
+        "role": "neutral",
+        "displayName": "Daylight Paper Sunk",
+        "canonical": "#ebebe6",
+        "oklch": "oklch(93.9% 0.007 106.5)",
+        "tonalRamp": ["#0b0b09", "#242422", "#40403d", "#5e5e5a", "#80807c", "#a5a5a1", "#cbcbc7", "#efefec"]
+      },
+      "daylight-rule": {
+        "role": "neutral",
+        "displayName": "Daylight Rule",
+        "canonical": "#d8d8d2",
+        "oklch": "oklch(88.1% 0.008 106.6)",
+        "tonalRamp": ["#0b0b09", "#242421", "#40403c", "#5e5e59", "#81817b", "#a5a5a0", "#cbcbc7", "#efefeb"]
+      },
+      "daylight-ink": {
+        "role": "neutral",
+        "displayName": "Daylight Ink",
+        "canonical": "#0d1117",
+        "oklch": "oklch(17.6% 0.014 -101.6)",
+        "tonalRamp": ["#090b0f", "#212429", "#3c4046", "#595e65", "#7b8188", "#a0a5ac", "#c7cbd1", "#ebeff4"]
+      },
+      "signal-blue": {
+        "role": "primary",
+        "displayName": "Signal Blue",
+        "canonical": "#0050ff",
+        "oklch": "oklch(52.5% 0.265 -97.0)",
+        "tonalRamp": ["#00062a", "#001961", "#002fa0", "#0147e2", "#3574ff", "#74a2fe", "#b0cbff", "#e7effe"]
+      },
+      "daylight-strike-red": {
+        "role": "secondary",
+        "displayName": "Daylight Strike Red",
+        "canonical": "#ff2d55",
+        "oklch": "oklch(65.0% 0.238 17.9)",
+        "tonalRamp": ["#1e0003", "#4a0110", "#7b0120", "#b00132", "#e7214a", "#fe707b", "#feb4b5", "#fee9e9"]
+      },
+      "daylight-clear-green": {
+        "role": "tertiary",
+        "displayName": "Daylight Clear Green",
+        "canonical": "#00b870",
+        "oklch": "oklch(68.9% 0.164 156.9)",
+        "tonalRamp": ["#010f06", "#002d17", "#014d2c", "#037042", "#09985d", "#50bd82", "#8ae1ad", "#c5ffda"]
+      },
+      "daylight-caution-amber": {
+        "role": "tertiary",
+        "displayName": "Daylight Caution Amber",
+        "canonical": "#ffb000",
+        "oklch": "oklch(81.2% 0.170 76.4)",
+        "tonalRamp": ["#130900", "#332000", "#563901", "#7d5504", "#aa7403", "#d59729", "#f6c070", "#ffebd0"]
+      },
+      "daylight-info-blue": {
+        "role": "tertiary",
+        "displayName": "Daylight Info Blue",
+        "canonical": "#0066ff",
+        "oklch": "oklch(56.3% 0.241 -99.2)",
+        "tonalRamp": ["#000825", "#001e58", "#013790", "#0151ce", "#2876ff", "#6fa4fe", "#aeccfe", "#e6effe"]
+      },
+      "night-ops-black": {
+        "role": "neutral",
+        "displayName": "Night Ops Black",
+        "canonical": "#0d1117",
+        "oklch": "oklch(17.6% 0.014 -101.6)",
+        "tonalRamp": ["#090b0f", "#212429", "#3c4046", "#595e65", "#7b8188", "#a0a5ac", "#c7cbd1", "#ebeff4"]
+      },
+      "night-ops-deep": {
+        "role": "neutral",
+        "displayName": "Night Ops Deep",
+        "canonical": "#0a0e14",
+        "oklch": "oklch(16.2% 0.014 -101.6)",
+        "tonalRamp": ["#090b0f", "#212429", "#3c4046", "#595e65", "#7b8188", "#a0a5ac", "#c7cbd1", "#ebeff4"]
+      },
+      "night-ops-raised": {
+        "role": "neutral",
+        "displayName": "Night Ops Raised",
+        "canonical": "#161b22",
+        "oklch": "oklch(22.0% 0.016 -103.2)",
+        "tonalRamp": ["#090b0f", "#212429", "#3c4047", "#585e66", "#7b8189", "#a0a5ad", "#c6cbd2", "#ebeff4"]
+      },
+      "night-ops-text": {
+        "role": "neutral",
+        "displayName": "Night Ops Text",
+        "canonical": "#c9d1d9",
+        "oklch": "oklch(85.7% 0.014 -112.0)",
+        "tonalRamp": ["#090b0e", "#202529", "#3b4046", "#585e65", "#7a8188", "#9fa5ac", "#c6cbd1", "#eaeff4"]
+      },
+      "electric-cyan": {
+        "role": "primary",
+        "displayName": "Electric Cyan",
+        "canonical": "#00d9ff",
+        "oklch": "oklch(81.6% 0.145 -143.5)",
+        "tonalRamp": ["#010e12", "#022932", "#034856", "#05697c", "#098fa9", "#2eb6d4", "#78dbf4", "#d4f5ff"]
+      },
+      "night-alarm-red": {
+        "role": "secondary",
+        "displayName": "Night Alarm Red",
+        "canonical": "#ff3344",
+        "oklch": "oklch(65.1% 0.235 23.2)",
+        "tonalRamp": ["#1e0002", "#4b0009", "#7c0115", "#b10122", "#e7273a", "#ff716f", "#feb5b0", "#fee9e7"]
+      },
+      "phosphor-green": {
+        "role": "tertiary",
+        "displayName": "Phosphor Green",
+        "canonical": "#00ff88",
+        "oklch": "oklch(87.6% 0.228 152.5)",
+        "tonalRamp": ["#000f04", "#002d13", "#024d26", "#017139", "#039950", "#0cc468", "#71e798", "#c7ffd5"]
+      },
+      "night-caution-amber": {
+        "role": "tertiary",
+        "displayName": "Night Caution Amber",
+        "canonical": "#ffaa00",
+        "oklch": "oklch(80.2% 0.171 73.3)",
+        "tonalRamp": ["#130900", "#341f01", "#583803", "#7f5302", "#ad7202", "#d8952c", "#f8bf71", "#feebd4"]
+      },
+      "status-upcoming-blue": {
+        "role": "status",
+        "displayName": "Upcoming Blue",
+        "canonical": "#3b82f6",
+        "oklch": "oklch(62.3% 0.188 -100.2)",
+        "tonalRamp": ["#000923", "#002055", "#00398c", "#1557bd", "#397ce8", "#6da4fe", "#adccfe", "#e6efff"]
+      },
+      "status-live-red": {
+        "role": "status",
+        "displayName": "Live Red",
+        "canonical": "#ef4444",
+        "oklch": "oklch(63.7% 0.208 25.3)",
+        "tonalRamp": ["#1f0001", "#4a0106", "#7c020f", "#b1061b", "#dd3e3e", "#fd746c", "#ffb5ae", "#ffe9e6"]
+      },
+      "status-final-green": {
+        "role": "status",
+        "displayName": "Final Green",
+        "canonical": "#22c55e",
+        "oklch": "oklch(72.3% 0.192 149.6)",
+        "tonalRamp": ["#001003", "#012d0f", "#014e1f", "#017130", "#069a45", "#4fbf6d", "#89e29c", "#c8ffd1"]
+      },
+      "status-pending-amber": {
+        "role": "status",
+        "displayName": "Pending Amber",
+        "canonical": "#f59e0b",
+        "oklch": "oklch(76.9% 0.165 70.1)",
+        "tonalRamp": ["#140800", "#351e00", "#5a3700", "#825205", "#b07001", "#d99437", "#f9be77", "#ffebd5"]
+      },
+      "status-void-grey": {
+        "role": "status",
+        "displayName": "Void Grey",
+        "canonical": "#9ca3af",
+        "oklch": "oklch(71.4% 0.019 -98.7)",
+        "tonalRamp": ["#090b10", "#20242a", "#3b4048", "#585e68", "#7a818b", "#9fa5af", "#c6cbd3", "#eaeff6"]
+      },
+      "logo-plate": {
+        "role": "neutral",
+        "displayName": "Logo Plate",
+        "canonical": "#e8edf2",
+        "oklch": "oklch(94.4% 0.009 -112.1)",
+        "tonalRamp": ["#0a0b0d", "#222427", "#3d4043", "#5a5e62", "#7c8185", "#a1a5a9", "#c8cbce", "#eceff2"]
+      },
+      "copied-lime": {
+        "role": "status",
+        "displayName": "Copied Lime",
+        "canonical": "#39ff14",
+        "oklch": "oklch(87.1% 0.286 141.5)",
+        "tonalRamp": ["#011000", "#042d01", "#0a4e02", "#137203", "#1d9b04", "#2fc517", "#79e96b", "#ccffc5"]
+      },
+      "game-lol-hextech": {
+        "role": "game-accent",
+        "displayName": "Lol Hextech",
+        "canonical": "#00d9ff",
+        "oklch": "oklch(81.6% 0.145 -143.5)",
+        "tonalRamp": ["#010e12", "#022932", "#034856", "#05697c", "#098fa9", "#2eb6d4", "#78dbf4", "#d4f5ff"]
+      },
+      "game-dota-crimson": {
+        "role": "game-accent",
+        "displayName": "Dota Crimson",
+        "canonical": "#ff1744",
+        "oklch": "oklch(63.7% 0.249 20.7)",
+        "tonalRamp": ["#1e0002", "#4a010c", "#7b011b", "#b0032a", "#ec123e", "#ff7074", "#ffb4b2", "#fee9e8"]
+      },
+      "game-cs-flare": {
+        "role": "game-accent",
+        "displayName": "Cs Flare",
+        "canonical": "#f89a1c",
+        "oklch": "oklch(76.6% 0.164 65.8)",
+        "tonalRamp": ["#140800", "#371d00", "#5c3501", "#854f03", "#b56d01", "#dd923d", "#fdbc79", "#feebd9"]
+      },
+      "game-valorant-red": {
+        "role": "game-accent",
+        "displayName": "Valorant Red",
+        "canonical": "#ff4655",
+        "oklch": "oklch(66.8% 0.220 21.3)",
+        "tonalRamp": ["#1e0002", "#4a010b", "#7c0119", "#b10028", "#e13445", "#fe7174", "#ffb4b2", "#fee9e8"]
+      },
+      "game-r6-orange": {
+        "role": "game-accent",
+        "displayName": "R6 Orange",
+        "canonical": "#ff6b00",
+        "oklch": "oklch(70.2% 0.200 45.1)",
+        "tonalRamp": ["#190500", "#3f1501", "#6a2901", "#993d00", "#ce5605", "#f67e44", "#feb898", "#ffeae0"]
+      },
+      "game-wildrift-violet": {
+        "role": "game-accent",
+        "displayName": "Wildrift Violet",
+        "canonical": "#c77dff",
+        "oklch": "oklch(72.0% 0.193 -51.4)",
+        "tonalRamp": ["#140023", "#360153", "#571c7c", "#7a36a8", "#9f5ad1", "#c187ef", "#deb8fe", "#f4e9fe"]
+      },
+      "game-mlbb-gold": {
+        "role": "game-accent",
+        "displayName": "Mlbb Gold",
+        "canonical": "#ffb400",
+        "oklch": "oklch(82.0% 0.171 78.5)",
+        "tonalRamp": ["#120900", "#322001", "#553a00", "#7c5501", "#a87607", "#d39827", "#f4c16f", "#ffeccf"]
+      },
+      "game-rl-boost-blue": {
+        "role": "game-accent",
+        "displayName": "Rl Boost Blue",
+        "canonical": "#2d9cff",
+        "oklch": "oklch(68.1% 0.175 -109.6)",
+        "tonalRamp": ["#000c1c", "#012546", "#024174", "#045fa6", "#1383de", "#59a9fa", "#a3cffe", "#e3f0fe"]
+      },
+      "game-cod-green": {
+        "role": "game-accent",
+        "displayName": "Cod Green",
+        "canonical": "#76b947",
+        "oklch": "oklch(71.7% 0.162 134.5)",
+        "tonalRamp": ["#040f00", "#132b00", "#254b01", "#396d02", "#569326", "#81b75e", "#acdb91", "#d5fdbf"]
+      },
+      "game-ow-orange": {
+        "role": "game-accent",
+        "displayName": "Ow Orange",
+        "canonical": "#f99e1a",
+        "oklch": "oklch(77.4% 0.165 67.8)",
+        "tonalRamp": ["#140800", "#351e01", "#5b3602", "#835004", "#b36e01", "#db933a", "#fbbd78", "#ffebd7"]
+      },
+      "game-pubg-yellow": {
+        "role": "game-accent",
+        "displayName": "Pubg Yellow",
+        "canonical": "#ffcb05",
+        "oklch": "oklch(86.3% 0.176 89.8)",
+        "tonalRamp": ["#100a00", "#2e2201", "#4f3d01", "#735a05", "#9d7c02", "#c79f15", "#e9c769", "#ffedbf"]
+      },
+      "game-starcraft-blue": {
+        "role": "game-accent",
+        "displayName": "Starcraft Blue",
+        "canonical": "#2979ff",
+        "oklch": "oklch(60.6% 0.214 -99.6)",
+        "tonalRamp": ["#000924", "#001f57", "#00388f", "#0353ca", "#2e79f6", "#6ea4fe", "#aeccfe", "#e6effe"]
+      },
+      "game-kog-magenta": {
+        "role": "game-accent",
+        "displayName": "Kog Magenta",
+        "canonical": "#ff4081",
+        "oklch": "oklch(67.2% 0.228 5.7)",
+        "tonalRamp": ["#1e0008", "#48011d", "#780234", "#ad004d", "#e02c6d", "#ff6b94", "#ffb2c2", "#ffe8ec"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles on reading pages (About, How to use)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles on the working pages (Match Calendar, Match Fixtures)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings with a primary // prefix; drawer and module headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose only, at base-content 80%."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Times, input text, alerts, dropdown items, detail values; tabular numerals."
+      },
+      "team": {
+        "displayName": "Team",
+        "purpose": "Team names in match rows."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Tune, Today, game chips, calendar nav."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Channel tags, bracketed labels, status chips, VS, weekday headers (55% opacity)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "hud-glow",
+        "value": "0 0 0 1px var(--color-primary), 0 0 24px -4px var(--color-primary)",
+        "purpose": "Strongest emphasis; reserved."
+      },
+      {
+        "name": "hud-glow-soft",
+        "value": "0 0 16px -2px color-mix(in oklch, var(--color-primary) 60%, transparent)",
+        "purpose": "Primary button hover, input focus, calendar day modal."
+      },
+      {
+        "name": "bar-glow",
+        "value": "0 0 10px -1px color-mix(in oklch, var(--game-accent) 70%, transparent)",
+        "purpose": "Match row left bar."
+      },
+      {
+        "name": "popover",
+        "value": "0 12px 28px -8px rgba(0, 0, 0, 0.35)",
+        "purpose": "Dropdown menus (0.4 on the mobile nav menu)."
+      },
+      {
+        "name": "drawer",
+        "value": "-16px 0 40px -12px rgba(0, 0, 0, 0.35)",
+        "purpose": "Tune side drawer."
+      },
+      {
+        "name": "toast",
+        "value": "0 18px 36px -12px rgba(0, 0, 0, 0.5)",
+        "purpose": "Toasts."
+      },
+      {
+        "name": "tooltip",
+        "value": "0 8px 22px -6px rgba(0, 0, 0, 0.5)",
+        "purpose": "Tooltips."
+      },
+      {
+        "name": "dialog",
+        "value": "0 20px 50px rgba(0, 0, 0, 0.4)",
+        "purpose": "Native dialog.modal."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-ui",
+        "value": "0.18s ease",
+        "purpose": "Default hover and state transitions on borders, backgrounds, glows."
+      },
+      {
+        "name": "ease-ui-fast",
+        "value": "0.15s ease",
+        "purpose": "Chips, Tune, drawer close, dropdown items."
+      },
+      {
+        "name": "ease-cal",
+        "value": "120ms ease",
+        "purpose": "Calendar cell and nav hovers."
+      },
+      {
+        "name": "slide-in",
+        "value": "0.4s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Page card entrance (8px rise, fade)."
+      },
+      {
+        "name": "drawer",
+        "value": "0.22s cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Tune drawer slide."
+      },
+      {
+        "name": "collapse",
+        "value": "0.25s ease",
+        "purpose": "Disclosure open/close (max-height)."
+      },
+      {
+        "name": "live-pulse",
+        "value": "1.4s ease-in-out infinite",
+        "purpose": "Live match bar glow pulse."
+      },
+      {
+        "name": "live-blink",
+        "value": "1s steps(2, end) infinite",
+        "purpose": "Live/ongoing status dot."
+      },
+      {
+        "name": "today-flash",
+        "value": "1.2s ease-out",
+        "purpose": "Outline flash on the row Today jumps to; disabled under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "reflow",
+        "value": "720px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main call to action, e.g. Export or Open the calendar.",
+      "html": "<button class=\"ds-btn-primary\">&gt; Open the calendar</button>",
+      "css": ".ds-btn-primary{font-family:\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace;font-weight:700;font-size:0.875rem;letter-spacing:0.08em;text-transform:uppercase;background:var(--color-primary, #0050ff);color:var(--color-primary-content, #ffffff);border:1px solid var(--color-primary, #0050ff);border-radius:0.125rem;padding:0 1rem;height:2.5rem;cursor:pointer;transition:box-shadow .18s ease,background-color .18s ease}.ds-btn-primary:hover{box-shadow:0 0 16px -2px color-mix(in oklch, var(--color-primary, #0050ff) 60%, transparent)}.ds-btn-primary:focus-visible{outline:2px solid var(--color-primary, #0050ff);outline-offset:2px}.ds-btn-primary:active{filter:brightness(.95)}.ds-btn-primary:disabled{opacity:.35}"
+    },
+    {
+      "name": "Tune Button",
+      "kind": "button",
+      "refersTo": "button-tune",
+      "description": "Opens the league/team/tier drawer; the primary control-bar action.",
+      "html": "<button class=\"ds-tune\"><svg width=\"16\" height=\"16\" fill=\"none\" viewBox=\"0 0 24 24\" stroke-width=\"1.75\" stroke=\"currentColor\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10.5 6h9m-9 6h9m-9 6h9M4 6h.01M4 12h.01M4 18h.01\"/></svg><span>TUNE</span></button>",
+      "css": ".ds-tune{display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .75rem;background:var(--color-primary, #0050ff);color:var(--color-primary-content, #ffffff);font-family:\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace;font-size:.72rem;font-weight:600;letter-spacing:.08em;border:1px solid var(--color-primary, #0050ff);border-radius:.125rem;cursor:pointer;transition:filter .15s ease,transform .15s ease}.ds-tune:hover{filter:brightness(1.1);transform:translateY(-1px)}.ds-tune:focus-visible{outline:2px solid var(--color-primary, #0050ff);outline-offset:2px}.ds-tune:active{transform:none}"
+    },
+    {
+      "name": "Today Button",
+      "kind": "button",
+      "refersTo": "button-today",
+      "description": "Secondary control-bar action; same footprint as Tune, outlined.",
+      "html": "<button class=\"ds-today\"><span>TODAY</span></button>",
+      "css": ".ds-today{display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .75rem;background:transparent;color:var(--color-base-content, #0d1117);font-family:\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace;font-size:.72rem;font-weight:600;letter-spacing:.08em;border:1px solid color-mix(in oklch, var(--color-base-content, #0d1117) 28%, transparent);border-radius:.125rem;cursor:pointer}.ds-today:hover{border-color:var(--color-primary, #0050ff);color:var(--color-primary, #0050ff)}.ds-today:focus-visible{outline:2px solid var(--color-primary, #0050ff);outline-offset:2px}.ds-today:active{background:color-mix(in oklch, var(--color-primary, #0050ff) 10%, transparent)}"
+    },
+    {
+      "name": "Game Chip",
+      "kind": "chip",
+      "refersTo": "game-chip",
+      "description": "Toggles a game on or off; tinted by its game accent.",
+      "html": "<div style=\"display:flex;gap:.4rem\"><button class=\"ds-chip\" data-on=\"true\" style=\"--game-accent:#ff4655\"><span class=\"ds-chip-dot\"></span>VALORANT</button><button class=\"ds-chip\" data-on=\"false\" style=\"--game-accent:#f89a1c\"><span class=\"ds-chip-dot\"></span>COUNTER-STRIKE</button></div>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:.45rem;padding:.3rem .7rem .3rem .45rem;background:var(--color-base-100, #f5f5f2);border:1px solid color-mix(in oklch, var(--color-base-content, #0d1117) 14%, transparent);border-radius:999px;font-family:\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--color-base-content, #0d1117);cursor:pointer;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease,opacity .2s ease,transform .15s ease}.ds-chip:hover{background:var(--color-base-200, #ebebe6);transform:translateY(-1px)}.ds-chip:focus-visible{outline:2px solid var(--game-accent);outline-offset:2px}.ds-chip:active{transform:none}.ds-chip-dot{width:6px;height:6px;border-radius:50%;background:color-mix(in oklch, var(--color-base-content, #0d1117) 30%, transparent)}.ds-chip[data-on=\"true\"]{border-color:var(--game-accent);background:color-mix(in oklch, var(--game-accent) 8%, var(--color-base-100, #f5f5f2))}.ds-chip[data-on=\"true\"] .ds-chip-dot{background:var(--game-accent);box-shadow:0 0 0 3px color-mix(in oklch, var(--game-accent) 25%, transparent)}.ds-chip[data-on=\"false\"]{opacity:.4;border-style:dashed;filter:saturate(.4)}"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "refersTo": "status-chip",
+      "description": "Fixed-width match state in the canonical status code.",
+      "html": "<div style=\"display:flex;gap:.4rem;flex-wrap:wrap\"><span class=\"ds-status\" style=\"color:#3b82f6\">UPCOMING</span><span class=\"ds-status ds-live\" style=\"color:#ef4444\">LIVE</span><span class=\"ds-status\" style=\"color:#22c55e\">FINAL</span><span class=\"ds-status\" style=\"color:#9ca3af;letter-spacing:.08em\">CANCELLED</span></div>",
+      "css": ".ds-status{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;width:7rem;white-space:nowrap;font-family:\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace;font-size:.6875rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:.25rem .55rem;border-radius:.125rem;border:1px solid currentColor}.ds-status::before{content:\"\";width:.4rem;height:.4rem;border-radius:50%;background:currentColor}.ds-live::before{animation:ds-blink 1s steps(2,end) infinite}@keyframes ds-blink{50%{opacity:0}}@media (prefers-reduced-motion:reduce){.ds-live::before{animation:none}}"
+    },
+    {
+      "name": "Match Row",
+      "kind": "custom",
+      "refersTo": "match-row",
+      "description": "Signature broadcast lower-third: game pill, matchup, time, status, chevron.",
+      "html": "<div class=\"ds-match\" style=\"--game-accent:#00d9ff\" tabindex=\"0\"><span class=\"ds-match-game\">LEAGUE OF LEGENDS</span><span class=\"ds-matchup\"><b class=\"ds-team\" style=\"text-align:right\">T1</b><span class=\"ds-vs\">VS</span><b class=\"ds-team\">GEN.G</b></span><span class=\"ds-time\"><span style=\"opacity:.6\">SAT 12</span><b>09:00</b></span><span class=\"ds-status\" style=\"color:#3b82f6;width:6rem\">UPCOMING</span></div>",
+      "css": ".ds-match{position:relative;display:grid;grid-template-columns:11rem minmax(0,1fr) 8.5rem 6rem;align-items:center;column-gap:1rem;padding:.875rem 1rem .875rem 1.25rem;background:var(--color-base-100, #f5f5f2);color:var(--color-base-content, #0d1117);border:1px solid color-mix(in oklch, var(--color-base-content, #0d1117) 10%, transparent);border-radius:.125rem;transition:border-color .18s ease}.ds-match::before{content:\"\";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--game-accent);box-shadow:0 0 10px -1px color-mix(in oklch, var(--game-accent) 70%, transparent)}.ds-match:hover{border-color:color-mix(in oklch, var(--game-accent) 55%, transparent)}.ds-match:focus-visible{outline:2px solid var(--color-primary, #0050ff);outline-offset:-2px}.ds-match:active{background:var(--color-base-200, #ebebe6)}.ds-match-game{font-family:\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace;font-size:.6875rem;font-weight:600;letter-spacing:.18em;padding:.25rem .55rem;border:1px solid color-mix(in oklch, var(--game-accent) 45%, transparent);border-radius:.125rem;background:color-mix(in oklch, var(--game-accent) 8%, transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ds-matchup{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:.75rem}.ds-team{font-family:\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace;font-weight:700;font-size:.9375rem;letter-spacing:.04em;text-transform:uppercase}.ds-vs{font-family:\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace;font-size:.6875rem;font-weight:700;letter-spacing:.2em;color:color-mix(in oklch, var(--color-base-content, #0d1117) 50%, transparent)}.ds-time{display:inline-flex;gap:.5rem;font-family:\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace;font-size:.8125rem;font-feature-settings:\"tnum\";white-space:nowrap}.ds-status{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;font-family:\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace;font-size:.6875rem;font-weight:600;letter-spacing:.18em;padding:.25rem .55rem;border-radius:.125rem;border:1px solid currentColor}.ds-status::before{content:\"\";width:.4rem;height:.4rem;border-radius:50%;background:currentColor}"
+    },
+    {
+      "name": "Terminal Input",
+      "kind": "input",
+      "refersTo": "input-terminal",
+      "description": "Search field with a primary > prompt; used for league and team search.",
+      "html": "<label class=\"ds-input-wrap\"><input class=\"ds-input\" placeholder=\"Search leagues...\"></label>",
+      "css": ".ds-input-wrap{position:relative;display:block;width:100%}.ds-input-wrap::before{content:\">\";position:absolute;left:.7rem;top:50%;transform:translateY(-50%);font-family:\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace;font-weight:700;font-size:.8125rem;color:var(--color-primary, #0050ff);pointer-events:none}.ds-input{width:100%;box-sizing:border-box;font-family:\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace;font-size:.875rem;letter-spacing:.02em;background:var(--color-base-200, #ebebe6);color:var(--color-base-content, #0d1117);border:1px solid color-mix(in oklch, var(--color-base-content, #0d1117) 15%, transparent);border-radius:.125rem;padding:.55rem .75rem .55rem 1.75rem;caret-color:var(--color-primary, #0050ff);transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease}.ds-input::placeholder{color:color-mix(in oklch, var(--color-base-content, #0d1117) 45%, transparent)}.ds-input:hover{border-color:color-mix(in oklch, var(--color-base-content, #0d1117) 30%, transparent)}.ds-input:focus-visible,.ds-input:focus{outline:none;border-color:var(--color-primary, #0050ff);box-shadow:0 0 16px -2px color-mix(in oklch, var(--color-primary, #0050ff) 60%, transparent);background:var(--color-base-100, #f5f5f2)}"
+    },
+    {
+      "name": "Game Module",
+      "kind": "card",
+      "refersTo": "game-module",
+      "description": "Sunk container with a primary left bar and tinted head; drawer sections and How to use steps.",
+      "html": "<section class=\"ds-module\"><header class=\"ds-module-head\"><span class=\"ds-step\">[ 01 ]</span><h3>SWITCH ON THE GAMES YOU FOLLOW</h3></header><div class=\"ds-module-body\">Each game has a chip above the calendar grid. Click to turn it on.</div></section>",
+      "css": ".ds-module{position:relative;background:var(--color-base-200, #ebebe6);color:var(--color-base-content, #0d1117);border:1px solid color-mix(in oklch, var(--color-base-content, #0d1117) 12%, transparent);border-radius:.125rem;overflow:hidden}.ds-module::before{content:\"\";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--color-primary, #0050ff);opacity:.7}.ds-module-head{display:flex;align-items:center;gap:1rem;padding:.85rem 1rem;border-bottom:1px solid color-mix(in oklch, var(--color-base-content, #0d1117) 10%, transparent);background:color-mix(in oklch, var(--color-base-content, #0d1117) 4%, var(--color-base-200, #ebebe6))}.ds-module-head h3{margin:0;font-family:\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace;font-weight:700;font-size:1.125rem;letter-spacing:.08em}.ds-step{font-family:\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace;font-size:.6875rem;font-weight:700;letter-spacing:.18em;color:color-mix(in oklch, var(--color-base-content, #0d1117) 45%, transparent)}.ds-module-body{padding:1rem;font-family:\"IBM Plex Sans\", system-ui, -apple-system, \"Segoe UI\", sans-serif;line-height:1.625}"
+    },
+    {
+      "name": "Alert",
+      "kind": "custom",
+      "refersTo": "alert",
+      "description": "Inline notice tinted by its semantic color; text stays base-content.",
+      "html": "<div class=\"ds-alert\" style=\"color:var(--color-warning,#ffb000)\" role=\"status\"><svg width=\"20\" height=\"20\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/></svg><span>Some saved calendar links were lost, so yours may have stopped updating.</span></div>",
+      "css": ".ds-alert{display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 1rem;border-radius:.125rem;border:1px solid currentColor;background:color-mix(in oklch, currentColor 8%, transparent);font-family:\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace;font-size:.8125rem;letter-spacing:.02em}.ds-alert>span{color:var(--color-base-content, #0d1117)}.ds-alert>svg{flex-shrink:0}"
+    },
+    {
+      "name": "Calendar Day",
+      "kind": "custom",
+      "refersTo": "calendar-day",
+      "description": "Signature month-grid cell with game-accent event chips; today gets an inset primary ring.",
+      "html": "<button class=\"ds-day ds-day-today\"><span class=\"ds-daynum\">12</span><span class=\"ds-calchip\" style=\"--game-accent:#ff4655\"><span style=\"opacity:.65\">09:00</span> FNC v TH</span><span class=\"ds-calchip\" style=\"--game-accent:#00d9ff\"><span style=\"opacity:.65\">14:00</span> T1 v GEN</span></button>",
+      "css": ".ds-day{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:.15rem;width:9rem;min-height:6.5rem;text-align:left;background:var(--color-base-100, #f5f5f2);color:var(--color-base-content, #0d1117);border:1px solid color-mix(in oklch, var(--color-base-content, #0d1117) 12%, transparent);padding:.35rem .4rem .4rem;cursor:pointer;transition:background 120ms ease,box-shadow 120ms ease}.ds-day:hover{background:color-mix(in oklch, var(--color-primary, #0050ff) 6%, var(--color-base-100, #f5f5f2));box-shadow:inset 0 0 0 1px color-mix(in oklch, var(--color-primary, #0050ff) 40%, transparent)}.ds-day:focus-visible{outline:2px solid var(--color-primary, #0050ff);outline-offset:2px}.ds-day:active{background:var(--color-base-200, #ebebe6)}.ds-day-today::after{content:\"\";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 2px color-mix(in oklch, var(--color-primary, #0050ff) 60%, transparent)}.ds-daynum{font-family:\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace;font-size:.8rem;font-weight:600;align-self:flex-end;margin-bottom:.25rem}.ds-day-today .ds-daynum{color:var(--color-primary, #0050ff);font-weight:700}.ds-calchip{font-family:\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace;font-size:.65rem;display:flex;gap:.3rem;padding:.1rem .3rem;border-left:2px solid color-mix(in oklch, var(--game-accent) 75%, transparent);background:color-mix(in oklch, var(--game-accent) 12%, transparent);white-space:nowrap;overflow:hidden}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Tournament HUD",
+    "overview": "EsportsCalendar looks like the overlay on an esports broadcast, repurposed as a working tool. The screen is a console: monospaced uppercase labels, hairline borders, sharp corners, a faint measuring grid behind everything, and a single bright signal color that marks what is live, selected, or actionable. Each game carries its own accent hue, shown as a thin glowing bar on the left edge of anything that belongs to it, the way a broadcast lower-third tags a team.\n\nThe HUD is a costume worn over plain, honest content. Interface chrome speaks in terminal shorthand (`// channel.01`, `[ fixtures ]`, `> Export`, `[ 01 ]`), while anything a person must actually read, such as instructions, explanations, and caveats, drops into a calm sans-serif at a comfortable measure. Density is moderate: rows are compact enough to scan a weekend of matches, never so packed that they read like an odds board.\n\nThis system explicitly rejects the generic SaaS look: no rounded cards floating on soft drop shadows, no pastel gradients, no hover-lift on everything. Surfaces sit flat and are separated by tone and hairlines, not by elevation.",
+    "keyCharacteristics": [
+      "Two voices: JetBrains Mono for everything a HUD would display, IBM Plex Sans for prose.",
+      "Flat surfaces separated by tonal steps and 1px hairlines; shadows only on things that float.",
+      "Sharp geometry: 2px corners almost everywhere, 0 on sliders and spinners, a full pill only on game chips.",
+      "A 3px left bar as the identity marker, tinted per game.",
+      "Glow as a thin signal on bars, dots, and focus, never as a surface treatment.",
+      "Two equal themes: Daylight Broadcast (light) and Night Ops (dark), following the OS preference."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "The theme primary is the only color that means \"act here\" or \"you are here\". Game accents identify; they never invite a click on their own.",
+        "section": "colors"
+      },
+      {
+        "name": "The Canonical Status Rule",
+        "body": "Match state is told only by the status chip, in the fixed status code. The game accent lives on the left bar and the time stays neutral, so the three never compete.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Lines are `base-content` mixed into transparency (10 to 20%), 1px, solid for structure and dashed for secondary dividers (match meta row, expanded collapse, selected-items tray). Never a flat grey hex.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "If a broadcast HUD would display it, set it in mono uppercase; if a person has to read it as a sentence, set it in Plex Sans sentence case. Never set a paragraph in mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Floor Rule",
+        "body": "Anything in the page flow (cards, rows, modules, cells) has no shadow. Shadows belong only to drawers, dropdowns, dialogs, toasts, and tooltips.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Thin Glow Rule",
+        "body": "Glow lives on thin things: 2 to 3px bars, status dots, slider thumbs, checked boxes, and focus or hover states. It never washes across a large surface at rest; the day modal is the single exception.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Left Bar Rule",
+        "body": "Belonging is shown by a colored bar on the left edge, not by filling or outlining the whole surface. Use the game accent when the item belongs to a game, the theme primary otherwise.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** use the theme role variables (`--color-primary`, `--color-base-100`, ...) in code so both themes stay   correct; never hard-code one theme's hex.",
+      "**Do** mark ownership with the 3px left bar in `--game-accent`, and add a `[data-game-slug]` accent rule when   a new game ships.",
+      "**Do** draw lines as `color-mix(in oklch, var(--color-base-content) N%, transparent)` with N between 10 and 20.",
+      "**Do** keep corners at 2px (`0.125rem`), 4px only for page cards and dialogs.",
+      "**Do** set labels, controls, data, and headings in JetBrains Mono uppercase with positive tracking, and prose   in IBM Plex Sans.",
+      "**Do** show match state only through the fixed status chip colors.",
+      "**Do** put team, league, and game logos on the `#e8edf2` plate in Night Ops.",
+      "**Do** give every interactive element a visible 2px `:focus-visible` outline in the primary (or game accent)."
+    ],
+    "donts": [
+      "**Don't** build generic SaaS surfaces: no rounded cards floating on soft drop shadows, no pastel gradients.",
+      "**Don't** add hover-lift to cards, rows, or modules. The only lifts are the 1px on game chips and the Tune   button.",
+      "**Don't** put a shadow on anything in the page flow; shadows are for drawers, dropdowns, dialogs, toasts, and   tooltips.",
+      "**Don't** spread glow across large surfaces at rest.",
+      "**Don't** set paragraphs in mono or in uppercase.",
+      "**Don't** use a game accent as a call to action, or the primary to mean a game.",
+      "**Don't** round corners past 4px, except the game-chip pill."
+    ]
+  }
+}
