@@ -32,7 +32,19 @@ data
 lcov.info
 
 .vscode/
-.claude/
+# Claude Code: local state stays ignored; the shared agent skill (impeccable) is tracked.
+.claude/*
+!.claude/settings.json
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/impeccable/
+!.claude/agents/
+.claude/agents/*
+!.claude/agents/impeccable-*.md
+.agents/skills/*
+!.agents/skills/impeccable/
+.impeccable/hook.cache.json
+.impeccable/config.local.json
 
 # Air (live reload) temporary directory
 tmp/esportscalendar

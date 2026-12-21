@@ -5,6 +5,9 @@
 # `templ-generate-check`, which need to see whole packages / the full set of
 # generated files.
 
+# The vendored agent skill (impeccable) keeps upstream's bytes: no whitespace, line-ending or format fixes.
+exclude: '^(\.claude/skills/|\.claude/agents/impeccable-|\.agents/skills/)'
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0

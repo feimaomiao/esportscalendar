@@ -1,0 +1,4 @@
+# Vendored agent skill (impeccable): keep upstream's bytes, so the sh script stays LF and the .cmd CRLF
+# on Windows checkouts with core.autocrlf=true.
+.claude/skills/** -text
+.agents/skills/** -text

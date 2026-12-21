@@ -20,6 +20,9 @@ export default [
 			'components/*_templ.go',
 			'tmp/**',
 			'esportscalendar',
+			// Vendored agent skill (impeccable).
+			'.claude/**',
+			'.agents/**',
 		],
 	},
 	js.configs.recommended,
