@@ -78,6 +78,11 @@ func (m *Middleware) ExportHandler(c *gin.Context) {
 	c.JSON(http.StatusOK, response)
 }
 
+// icsCacheControl lets clients keep a calendar for as long as Redis does.
+func icsCacheControl() string {
+	return fmt.Sprintf("public, max-age=%d", int(icsCacheTTL.Seconds()))
+}
+
 func (m *Middleware) CalendarICSHandler(c *gin.Context) {
 	m.Logger.Info("Handler",
 		zap.String("handler", "CalendarICSHandler"),
@@ -151,7 +156,7 @@ func (m *Middleware) CalendarICSHandler(c *gin.Context) {
 			c.Status(http.StatusOK)
 			c.Header("Content-Type", "text/calendar; charset=utf-8")
 			c.Header("Content-Disposition", fmt.Sprintf("attachment; filename=\"esports-calendar-%s.ics\"", hash))
-			c.Header("Cache-Control", "public, max-age=3600") // Cache for 1 hour
+			c.Header("Cache-Control", icsCacheControl())
 			c.Header("X-Cache", "HIT")
 			if _, writeErr := c.Writer.Write([]byte(icsContent)); writeErr != nil {
 				m.Logger.Error("Failed to write calendar content", zap.Error(writeErr))
@@ -226,7 +231,7 @@ func (m *Middleware) CalendarICSHandler(c *gin.Context) {
 	c.Status(http.StatusOK)
 	c.Header("Content-Type", "text/calendar; charset=utf-8")
 	c.Header("Content-Disposition", fmt.Sprintf("attachment; filename=\"esports-calendar-%s.ics\"", hash))
-	c.Header("Cache-Control", "public, max-age=3600") // Cache for 1 hour
+	c.Header("Cache-Control", icsCacheControl())
 	c.Header("X-Cache", "MISS")
 	if _, writeErr := c.Writer.Write([]byte(icsContent)); writeErr != nil {
 		m.Logger.Error("Failed to write calendar content", zap.Error(writeErr))

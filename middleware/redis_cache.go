@@ -16,7 +16,7 @@ const (
 	dataPrefix = "data:"
 
 	// Cache TTLs.
-	icsCacheTTL  = time.Hour        // ICS files expire after 1 hour
+	icsCacheTTL  = 5 * time.Minute  // ICS files expire after 5 minutes, also in the HTTP cache header
 	dataCacheTTL = 30 * time.Minute // General data cache expires after 30 minutes
 
 	// redisDialTimeout keeps requests quick while Redis is unreachable, since
