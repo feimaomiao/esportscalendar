@@ -154,6 +154,7 @@
 		if (!drawer) return;
 		drawer.setAttribute('aria-hidden', 'false');
 		drawer.classList.add('is-open');
+		window.setOverlayInert?.(drawer, true);
 		if (backdrop) {
 			// A close still fading out must not hide the backdrop after this open.
 			clearTimeout(backdropHideTimer);
@@ -172,6 +173,7 @@
 		if (!drawer) return;
 		drawer.setAttribute('aria-hidden', 'true');
 		drawer.classList.remove('is-open');
+		window.setOverlayInert?.(drawer, false);
 		if (backdrop) {
 			backdrop.classList.remove('is-open');
 			backdropHideTimer = setTimeout(() => {

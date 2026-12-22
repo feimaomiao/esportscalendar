@@ -1,9 +1,51 @@
 /* ============================================================================
    Tournament HUD — broadcast / console UI aesthetic
    Display & UI numerics: JetBrains Mono.  Body prose: IBM Plex Sans.
-   Loaded via <link> in layout.templ (Google Fonts) — these stacks are the
-   fallback chain.
+   Both are self-hosted variable fonts (static/fonts, SIL OFL 1.1): one file
+   per subset covers every weight. layout.templ preloads the two latin files;
+   latin-ext downloads only when a page uses one of its characters.
    ============================================================================ */
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/static/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/static/fonts/jetbrains-mono-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/static/fonts/ibm-plex-sans-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/static/fonts/ibm-plex-sans-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 
 :root {
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -11,11 +53,84 @@
 
   /* HUD signature glow (uses theme accent — falls back to electric cyan) */
   --hud-glow: 0 0 0 1px var(--color-primary), 0 0 24px -4px var(--color-primary);
-  --hud-glow-soft: 0 0 16px -2px color-mix(in oklch, var(--color-primary) 60%, transparent);
+  --hud-glow-soft: 0 0 16px -2px color-mix(in oklab, var(--color-primary) 60%, transparent);
+
+  /* Secondary text. 65% base-content is the floor that clears 4.5:1 on both
+     base-100 and base-200 in both themes; anything quieter fails AA. */
+  --hud-muted: color-mix(in oklab, var(--color-base-content) 65%, transparent);
+
+  /* Status code. Daylight uses deeper shades of the same five hues so the
+     11px chip text clears 4.5:1 on paper; Night Ops keeps the original hex. */
+  --status-upcoming: #1d4ed8;
+  --status-live: #c81e1e;
+  --status-final: #166534;
+  --status-pending: #92400e;
+  --status-void: #4b5563;
+}
+[data-theme="dark"] {
+  --status-upcoming: #3b82f6;
+  --status-live: #ef4444;
+  --status-final: #22c55e;
+  --status-pending: #f59e0b;
+  --status-void: #9ca3af;
 }
 
 html {
   scroll-behavior: smooth;
+  /* Keyboard focus and in-page jumps stop below the fixed navbar and the
+     sticky control bar (WCAG 2.4.11). app.js keeps --hud-bar-h at the bar's
+     live height, which changes as the phone chip rows wrap, and nudges
+     focus that lands under the bars. */
+  scroll-padding-top: calc(4rem + var(--hud-bar-h, 0px) + 0.75rem);
+}
+
+/* Text selection and focus ring drawn from the palette, not browser defaults. */
+::selection {
+  background: color-mix(in oklab, var(--color-primary) 30%, transparent);
+  color: var(--color-base-content);
+}
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Skip link: off-screen until focused, then pinned under the top-left corner. */
+.hud-skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.5rem 0.85rem;
+  background: var(--color-primary);
+  color: var(--color-primary-content);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 0.125rem;
+  transform: translateY(-200%);
+}
+.hud-skip-link:focus-visible {
+  transform: none;
+}
+
+/* Text kept for screen readers while hidden on narrow screens. */
+.hud-sr-only-mobile {
+  /* visible by default; see the max-width rule below */
+}
+@media (max-width: 640px) {
+  .hud-sr-only-mobile {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
 }
 
 body {
@@ -34,10 +149,10 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background-image:
-    linear-gradient(to right, color-mix(in oklch, var(--color-base-content) 4%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklch, var(--color-base-content) 4%, transparent) 1px, transparent 1px),
-    linear-gradient(to right, color-mix(in oklch, var(--color-base-content) 8%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklch, var(--color-base-content) 8%, transparent) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in oklab, var(--color-base-content) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-base-content) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(to right, color-mix(in oklab, var(--color-base-content) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-base-content) 8%, transparent) 1px, transparent 1px);
   background-size:
     24px 24px,
     24px 24px,
@@ -72,7 +187,7 @@ body::before {
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  opacity: 0.55;
+  opacity: 0.7;
 }
 
 /* Bracketed labels — [ TARGET ] — used on selection chrome */
@@ -166,7 +281,7 @@ body::before {
   min-height: 4.5rem;
   padding: 0.75rem 1rem 0.75rem 1.5rem;
   background-color: var(--color-base-100);
-  border: 1px solid color-mix(in oklch, var(--color-base-content) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
   border-radius: 0.125rem;
   cursor: pointer;
   transition:
@@ -182,20 +297,20 @@ body::before {
   top: 0;
   bottom: 0;
   width: 3px;
-  background-color: color-mix(in oklch, var(--color-base-content) 18%, transparent);
+  background-color: color-mix(in oklab, var(--color-base-content) 18%, transparent);
   transition:
     background-color 0.18s ease,
     box-shadow 0.18s ease;
 }
 .hud-target-row:hover {
-  border-color: color-mix(in oklch, var(--color-primary) 60%, transparent);
+  border-color: color-mix(in oklab, var(--color-primary) 60%, transparent);
 }
 .hud-target-row:hover::before {
-  background-color: color-mix(in oklch, var(--color-primary) 80%, transparent);
+  background-color: color-mix(in oklab, var(--color-primary) 80%, transparent);
 }
 .hud-target-row:has(:checked) {
   border-color: var(--color-primary);
-  background-color: color-mix(in oklch, var(--color-primary) 8%, var(--color-base-100));
+  background-color: color-mix(in oklab, var(--color-primary) 8%, var(--color-base-100));
 }
 .hud-target-row:has(:checked)::before {
   background-color: var(--color-primary);
@@ -307,7 +422,7 @@ body::before {
   row-gap: 0.5rem;
   padding: 0.875rem 1rem 0.875rem 1.25rem;
   background-color: var(--color-base-100);
-  border: 1px solid color-mix(in oklch, var(--color-base-content) 10%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
   border-radius: 0.125rem;
   transition:
     border-color 0.18s ease,
@@ -321,10 +436,10 @@ body::before {
   bottom: 0;
   width: 3px;
   background-color: var(--game-accent);
-  box-shadow: 0 0 10px -1px color-mix(in oklch, var(--game-accent) 70%, transparent);
+  box-shadow: 0 0 10px -1px color-mix(in oklab, var(--game-accent) 70%, transparent);
 }
 .hud-match:hover {
-  border-color: color-mix(in oklch, var(--game-accent) 55%, transparent);
+  border-color: color-mix(in oklab, var(--game-accent) 55%, transparent);
 }
 .hud-match[data-status="live"]::before,
 .hud-match[data-status="ongoing"]::before {
@@ -349,37 +464,64 @@ body::before {
   position: relative;
 }
 
-.hud-match[data-match-toggle] {
+.hud-match {
   cursor: pointer;
   user-select: none;
 }
-.hud-match[data-match-toggle]:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: -2px;
-}
-
+/* The chevron is the row's real disclosure button. Its ::after stretches over
+   the whole row so a click anywhere toggles it, while keyboard and screen
+   readers get one native button instead of a div with role="button" wrapped
+   around the stream link. */
 .hud-match-chevron {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: color-mix(in oklch, var(--color-base-content) 50%, transparent);
-  transition:
-    transform 0.18s ease,
-    color 0.18s ease;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: var(--hud-muted);
+  transition: color 0.18s ease;
 }
-.hud-match[aria-expanded="true"] .hud-match-chevron {
-  transform: rotate(180deg);
+.hud-match-chevron::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.hud-match-chevron:focus-visible {
+  outline: none;
+}
+.hud-match:has(.hud-match-chevron:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+.hud-match-chevron > svg {
+  transition: transform 0.18s ease;
+}
+.hud-match-chevron[aria-expanded="true"] {
   color: var(--game-accent);
+}
+.hud-match-chevron[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}
+/* Links, and truncated text carrying a hover title, sit above the stretched
+   toggle; app.js forwards clicks on the titled text to the toggle. */
+.hud-match a,
+.hud-match [title] {
+  position: relative;
+  z-index: 1;
 }
 
 .hud-match-detail {
   margin-top: 0.25rem;
   padding: 0.875rem 1rem 0.875rem 1.25rem;
-  background-color: color-mix(in oklch, var(--color-base-100) 50%, transparent);
-  border: 1px solid color-mix(in oklch, var(--color-base-content) 10%, transparent);
+  background-color: color-mix(in oklab, var(--color-base-100) 50%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
   border-left-width: 3px;
-  border-left-color: color-mix(in oklch, var(--game-accent) 60%, transparent);
+  border-left-color: color-mix(in oklab, var(--game-accent) 60%, transparent);
   border-radius: 0.125rem;
 }
 
@@ -405,7 +547,7 @@ body::before {
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: color-mix(in oklch, var(--color-base-content) 55%, transparent);
+  color: var(--hud-muted);
 }
 
 .hud-match-detail-value {
@@ -422,7 +564,7 @@ body::before {
   font-size: 0.625rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  border: 1px solid color-mix(in oklch, var(--color-primary) 50%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-primary) 50%, transparent);
   border-radius: 0.125rem;
   color: var(--color-primary);
 }
@@ -439,10 +581,10 @@ body::before {
   letter-spacing: 0.18em;
   text-transform: uppercase;
   padding: 0.25rem 0.55rem;
-  border: 1px solid color-mix(in oklch, var(--game-accent) 45%, transparent);
+  border: 1px solid color-mix(in oklab, var(--game-accent) 45%, transparent);
   border-radius: 0.125rem;
   color: var(--color-base-content);
-  background: color-mix(in oklch, var(--game-accent) 8%, transparent);
+  background: color-mix(in oklab, var(--game-accent) 8%, transparent);
 }
 .hud-match-game-logo {
   display: inline-flex;
@@ -503,7 +645,7 @@ body::before {
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.2em;
-  color: color-mix(in oklch, var(--color-base-content) 50%, transparent);
+  color: var(--hud-muted);
 }
 
 .hud-time {
@@ -560,24 +702,24 @@ body::before {
    already lives on the row's left bar, time hour stays neutral white, so the
    status chip is the one place where state colour is canonical. */
 .hud-status-upcoming {
-  color: #3b82f6;
+  color: var(--status-upcoming);
 }
 .hud-status-ongoing {
-  color: #ef4444;
+  color: var(--status-live);
 }
 .hud-status-ongoing::before {
   animation: hud-blink 1s steps(2, end) infinite;
 }
 .hud-status-finished {
-  color: #22c55e;
+  color: var(--status-final);
 }
 .hud-status-awaiting,
 .hud-status-postponed {
-  color: #f59e0b;
+  color: var(--status-pending);
 }
 .hud-status-cancelled,
 .hud-status-forfeit {
-  color: #9ca3af;
+  color: var(--status-void);
 }
 /* One letter longer than UPCOMING, so tighten to keep the fixed chip width. */
 .hud-status-postponed,
@@ -585,7 +727,7 @@ body::before {
   letter-spacing: 0.08em;
 }
 .hud-status-live {
-  color: #ef4444;
+  color: var(--status-live);
 }
 .hud-status-live::before {
   animation: hud-blink 1s steps(2, end) infinite;
@@ -608,11 +750,11 @@ a.hud-status-ongoing:hover {
   gap: 1rem;
   padding-top: 0.4rem;
   margin-top: 0.1rem;
-  border-top: 1px dashed color-mix(in oklch, var(--color-base-content) 12%, transparent);
+  border-top: 1px dashed color-mix(in oklab, var(--color-base-content) 12%, transparent);
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   letter-spacing: 0.05em;
-  color: color-mix(in oklch, var(--color-base-content) 55%, transparent);
+  color: var(--hud-muted);
 }
 
 /* On narrow screens, use named grid areas so each piece gets a stable spot
@@ -620,7 +762,9 @@ a.hud-status-ongoing:hover {
    still aligns within the row. */
 @media (max-width: 720px) {
   .hud-match {
-    grid-template-columns: 1fr auto;
+    /* minmax(0, …): a bare 1fr floors at the matchup's min-content, which
+       pushed rows 7px past a 320px viewport; the names truncate instead. */
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       "game    chev"
       "matchup matchup"
@@ -719,6 +863,29 @@ a.hud-status-ongoing:hover {
   height: 1.25rem;
 } /* selected pills */
 
+/* Team without artwork: its acronym set as a monogram tile; TBD is an empty
+   dashed slot. Both sit on the theme surface, not the dark-mode logo plate. */
+.hud-logo.hud-logo-mono,
+[data-theme="dark"] .hud-logo.hud-logo-mono {
+  background: color-mix(in oklab, var(--color-base-content) 6%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 18%, transparent);
+  box-shadow: none;
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--color-base-content);
+}
+.hud-logo.hud-logo-tbd,
+[data-theme="dark"] .hud-logo.hud-logo-tbd {
+  background: transparent;
+  border: 1px dashed color-mix(in oklab, var(--color-base-content) 28%, transparent);
+  box-shadow: none;
+}
+
 /* ----------------------------------------------------------------------------
    Terminal-style text inputs — sharp corners, mono caret, accent on focus
    ---------------------------------------------------------------------------- */
@@ -730,7 +897,7 @@ a.hud-status-ongoing:hover {
   letter-spacing: 0.02em;
   background: var(--color-base-200);
   color: var(--color-base-content);
-  border: 1px solid color-mix(in oklch, var(--color-base-content) 15%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 15%, transparent);
   border-radius: 0.125rem;
   padding: 0.55rem 0.75rem 0.55rem 1.75rem;
   caret-color: var(--color-primary);
@@ -740,7 +907,7 @@ a.hud-status-ongoing:hover {
     background-color 0.18s ease;
 }
 .hud-input::placeholder {
-  color: color-mix(in oklch, var(--color-base-content) 45%, transparent);
+  color: color-mix(in oklab, var(--color-base-content) 45%, transparent);
 }
 .hud-input:focus {
   outline: none;
@@ -775,8 +942,8 @@ a.hud-status-ongoing:hover {
   appearance: none;
   width: 100%;
   height: 0.25rem;
-  background: color-mix(in oklch, var(--color-base-content) 18%, transparent);
-  border: 1px solid color-mix(in oklch, var(--color-base-content) 12%, transparent);
+  background: color-mix(in oklab, var(--color-base-content) 18%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
   border-radius: 0;
   outline: none;
   cursor: pointer;
@@ -802,7 +969,7 @@ a.hud-status-ongoing:hover {
   box-shadow: 0 0 12px -2px var(--color-primary);
 }
 .hud-slider:focus-visible {
-  box-shadow: 0 0 0 2px color-mix(in oklch, var(--color-primary) 30%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-primary) 30%, transparent);
 }
 
 .hud-slider-ticks {
@@ -813,7 +980,7 @@ a.hud-status-ongoing:hover {
   font-size: 0.625rem;
   font-weight: 600;
   letter-spacing: 0.18em;
-  color: color-mix(in oklch, var(--color-base-content) 45%, transparent);
+  color: var(--hud-muted);
 }
 
 /* ----------------------------------------------------------------------------
@@ -832,7 +999,7 @@ a.hud-status-ongoing:hover {
   padding: 0.35rem 0.55rem;
   background: var(--color-base-200);
   color: var(--color-base-content);
-  border: 1px solid color-mix(in oklch, var(--color-primary) 35%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-primary) 35%, transparent);
   border-radius: 0.125rem;
   transition:
     border-color 0.18s ease,
@@ -873,8 +1040,8 @@ a.hud-status-ongoing:hover {
   width: 100%;
   gap: 0;
   font-family: var(--font-mono);
-  border-top: 1px solid color-mix(in oklch, var(--color-base-content) 10%, transparent);
-  border-bottom: 1px solid color-mix(in oklch, var(--color-base-content) 10%, transparent);
+  border-top: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
 }
 .hud-step {
   flex: 1;
@@ -883,16 +1050,19 @@ a.hud-status-ongoing:hover {
   gap: 0.65rem;
   padding: 0.7rem 0.9rem;
   position: relative;
-  border-right: 1px solid color-mix(in oklch, var(--color-base-content) 10%, transparent);
+  border-right: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
 }
 .hud-step:last-child {
   border-right: 0;
 }
 .hud-step-num {
+  font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.18em;
-  color: color-mix(in oklch, var(--color-base-content) 45%, transparent);
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--hud-muted);
 }
 .hud-step-label {
   font-size: 0.75rem;
@@ -904,7 +1074,7 @@ a.hud-status-ongoing:hover {
   display: none;
   font-size: 0.625rem;
   letter-spacing: 0.08em;
-  color: color-mix(in oklch, var(--color-base-content) 50%, transparent);
+  color: color-mix(in oklab, var(--color-base-content) 50%, transparent);
 }
 @media (min-width: 768px) {
   .hud-step-sub {
@@ -938,7 +1108,7 @@ a.hud-status-ongoing:hover {
   position: relative;
   padding: 0.85rem 1rem;
   background: var(--color-base-200);
-  border: 1px solid color-mix(in oklch, var(--color-base-content) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
   border-radius: 0.125rem;
 }
 .hud-flow-step::before {
@@ -955,15 +1125,14 @@ a.hud-status-ongoing:hover {
    Collapse / disclosure (used on how-to-use)
    ---------------------------------------------------------------------------- */
 
+/* Native <details>/<summary>: keyboard-operable and announced as expanded or
+   collapsed without any script. */
 .hud-collapse {
-  border: 1px solid color-mix(in oklch, var(--color-base-content) 12%, transparent);
+  display: block;
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
   border-radius: 0.125rem;
-  background: var(--color-base-200);
+  background: var(--color-base-100);
   margin-bottom: 0.5rem;
-  overflow: hidden;
-}
-.hud-collapse > input[type="checkbox"] {
-  display: none;
 }
 .hud-collapse > .hud-collapse-title {
   display: flex;
@@ -977,6 +1146,17 @@ a.hud-status-ongoing:hover {
   text-transform: uppercase;
   cursor: pointer;
   user-select: none;
+  list-style: none;
+}
+.hud-collapse > .hud-collapse-title::-webkit-details-marker {
+  display: none;
+}
+.hud-collapse > .hud-collapse-title:hover {
+  color: var(--color-primary);
+}
+.hud-collapse > .hud-collapse-title:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
 }
 .hud-collapse > .hud-collapse-title::before {
   content: "+";
@@ -984,23 +1164,13 @@ a.hud-status-ongoing:hover {
   font-weight: 800;
   color: var(--color-primary);
   text-align: center;
-  transition: transform 0.18s ease;
 }
-.hud-collapse > input[type="checkbox"]:checked ~ .hud-collapse-title::before {
+.hud-collapse[open] > .hud-collapse-title::before {
   content: "−";
 }
 .hud-collapse > .hud-collapse-content {
-  max-height: 0;
-  overflow: hidden;
-  transition:
-    max-height 0.25s ease,
-    padding 0.25s ease;
-  padding: 0 1rem;
-}
-.hud-collapse > input[type="checkbox"]:checked ~ .hud-collapse-content {
-  max-height: 32rem;
   padding: 0.25rem 1rem 1rem 1rem;
-  border-top: 1px dashed color-mix(in oklch, var(--color-base-content) 12%, transparent);
+  border-top: 1px dashed color-mix(in oklab, var(--color-base-content) 12%, transparent);
 }
 
 /* ----------------------------------------------------------------------------
@@ -1014,13 +1184,17 @@ a.hud-status-ongoing:hover {
   padding: 0.75rem 1rem;
   border-radius: 0.125rem;
   border: 1px solid currentColor;
-  background: color-mix(in oklch, currentColor 8%, transparent);
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.02em;
+  background: color-mix(in oklab, currentColor 8%, transparent);
+  /* Alerts are sentences people read, so they take the body voice. */
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
 .hud-alert > * {
   color: var(--color-base-content);
+}
+.hud-alert > svg {
+  margin-top: 0.05rem;
 }
 .hud-alert > svg,
 .hud-alert > .hud-alert-icon {
@@ -1056,7 +1230,7 @@ a.hud-status-ongoing:hover {
   text-transform: uppercase;
   background-color: var(--tt-bg);
   color: var(--tt-color);
-  border: 1px solid color-mix(in oklch, var(--color-primary) 50%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-primary) 50%, transparent);
   border-radius: 0.125rem;
   padding: 0.5rem 0.65rem;
   max-width: 22rem;
@@ -1066,7 +1240,7 @@ a.hud-status-ongoing:hover {
   box-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.5);
 }
 .tooltip::after {
-  border-color: color-mix(in oklch, var(--color-primary) 50%, transparent);
+  border-color: color-mix(in oklab, var(--color-primary) 50%, transparent);
 }
 
 /* ----------------------------------------------------------------------------
@@ -1080,7 +1254,7 @@ a.hud-status-ongoing:hover {
   background: none !important;
   width: 1.1rem;
   height: 1.1rem;
-  border: 1.5px solid color-mix(in oklch, var(--color-base-content) 18%, transparent);
+  border: 1.5px solid color-mix(in oklab, var(--color-base-content) 18%, transparent);
   border-top-color: var(--color-primary);
   border-right-color: var(--color-primary);
   border-radius: 0;
@@ -1121,7 +1295,7 @@ a.hud-status-ongoing:hover {
   height: 1.25rem;
   flex-shrink: 0;
   background: var(--color-base-100);
-  border: 1.5px solid color-mix(in oklch, var(--color-base-content) 35%, transparent);
+  border: 1.5px solid color-mix(in oklab, var(--color-base-content) 35%, transparent);
   border-radius: 0.125rem;
   cursor: pointer;
   margin: 0;
@@ -1139,17 +1313,27 @@ a.hud-status-ongoing:hover {
   box-shadow: 0 0 12px -2px var(--color-primary);
   animation: none;
 }
+/* A drawn check, not a ✕: a cross reads as "off" next to a checked label. */
 .checkbox:checked::after {
-  content: "✕";
-  font-family: var(--font-mono);
-  font-weight: 800;
-  font-size: 0.85rem;
-  line-height: 1;
-  color: var(--color-primary-content);
+  content: "";
+  width: 70%;
+  height: 70%;
+  background: var(--color-primary-content);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.5 3.5 7.5-8' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='square'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.5 3.5 7.5-8' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='square'/%3E%3C/svg%3E")
+    center / contain no-repeat;
 }
 .checkbox:focus-visible {
-  outline: 2px solid color-mix(in oklch, var(--color-primary) 35%, transparent);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
+}
+/* Hide-scores control: the whole label is the target, at least 24px tall. */
+.hud-scores-toggle {
+  min-height: 1.75rem;
+  min-width: 1.75rem;
+  justify-content: center;
+  padding: 0.25rem 0.15rem;
 }
 .checkbox.checkbox-sm {
   width: 1rem;
@@ -1189,8 +1373,8 @@ a.hud-status-ongoing:hover {
 .dropdown-menu .menu li > label:hover,
 .dropdown-menu .menu li > a:hover,
 .dropdown-menu .menu li > label.dropdown-item-highlight {
-  background: color-mix(in oklch, var(--color-primary) 10%, transparent);
-  border-color: color-mix(in oklch, var(--color-primary) 30%, transparent);
+  background: color-mix(in oklab, var(--color-primary) 10%, transparent);
+  border-color: color-mix(in oklab, var(--color-primary) 30%, transparent);
 }
 
 /* Navbar menu — uppercase mono, tight letterspacing, accent on hover */
@@ -1202,13 +1386,13 @@ a.hud-status-ongoing:hover {
   border-radius: 0.125rem;
 }
 .navbar .menu li > a:hover {
-  background: color-mix(in oklch, var(--color-primary) 10%, transparent);
+  background: color-mix(in oklab, var(--color-primary) 10%, transparent);
   color: var(--color-primary);
 }
 
 /* Mobile dropdown menu inside navbar */
 .navbar .dropdown-content {
-  border: 1px solid color-mix(in oklch, var(--color-base-content) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
   border-radius: 0.125rem;
   box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.4);
 }
@@ -1218,16 +1402,16 @@ a.hud-status-ongoing:hover {
    ---------------------------------------------------------------------------- */
 
 .navbar {
-  background-color: color-mix(in oklch, var(--color-base-100) 92%, transparent) !important;
+  background-color: color-mix(in oklab, var(--color-base-100) 92%, transparent) !important;
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid color-mix(in oklch, var(--color-base-content) 12%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
   box-shadow: none !important;
 }
 
 footer.footer {
   background-color: var(--color-base-200) !important;
-  border-top: 1px solid color-mix(in oklch, var(--color-base-content) 12%, transparent);
+  border-top: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   letter-spacing: 0.12em;
@@ -1332,7 +1516,7 @@ dialog.modal .modal-box {
 .hud-game-module {
   position: relative;
   background-color: var(--color-base-200);
-  border: 1px solid color-mix(in oklch, var(--color-base-content) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
   border-radius: 0.125rem;
   overflow: hidden;
 }
@@ -1351,8 +1535,8 @@ dialog.modal .modal-box {
   align-items: center;
   gap: 1rem;
   padding: 0.85rem 1rem;
-  border-bottom: 1px solid color-mix(in oklch, var(--color-base-content) 10%, transparent);
-  background: color-mix(in oklch, var(--color-base-content) 4%, var(--color-base-200));
+  border-bottom: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
+  background: color-mix(in oklab, var(--color-base-content) 4%, var(--color-base-200));
 }
 .hud-game-module-body {
   padding: 1rem;
@@ -1383,7 +1567,7 @@ dialog.modal .modal-box {
   padding: 0.4rem;
   background-color: var(--color-base-100);
   border-radius: 0.125rem;
-  border: 1px dashed color-mix(in oklch, var(--color-base-content) 14%, transparent);
+  border: 1px dashed color-mix(in oklab, var(--color-base-content) 14%, transparent);
 }
 
 .selected-items-container .badge {
@@ -1425,7 +1609,7 @@ dialog.modal .modal-box {
   background-color: var(--color-base-100);
   border-radius: 0.125rem;
   box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.35);
-  border: 1px solid color-mix(in oklch, var(--color-base-content) 18%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 18%, transparent);
   margin-top: 0.25rem;
   display: none;
   max-height: 16rem;
@@ -1474,6 +1658,26 @@ dialog.modal .modal-box {
   border: 1px solid rgba(255, 255, 255, 0.04);
 }
 
+/* League or team without artwork: initials on a hairline tile, the same
+   treatment as .hud-logo-mono in match rows. */
+.item-icon-mono,
+[data-theme="dark"] .item-icon-mono {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--color-base-content) 6%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 18%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--color-base-content);
+}
+
 .badge-item {
   display: flex;
   align-items: center;
@@ -1496,7 +1700,7 @@ dialog.modal .modal-box {
   height: 0.95rem;
 }
 
-/* Fixtures page — sticky control bar (chips + actions) */
+/* Calendar + fixtures pages — sticky control bar (chips + actions) */
 .hud-control-bar {
   position: sticky;
   top: 4rem; /* navbar height */
@@ -1506,10 +1710,10 @@ dialog.modal .modal-box {
   gap: 0.75rem;
   padding: 0.6rem 0.75rem;
   margin: 0 -0.25rem 0.5rem;
-  background: color-mix(in oklch, var(--color-base-100) 92%, transparent);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  border: 1px solid color-mix(in oklch, var(--color-base-content) 12%, transparent);
+  /* Opaque: the navbar above already blurs; a second backdrop-filter here
+     doubled the per-scroll repaint for no visible gain. */
+  background: var(--color-base-100);
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
   border-radius: 0.125rem;
 }
 .hud-control-bar::before {
@@ -1520,7 +1724,7 @@ dialog.modal .modal-box {
   background: linear-gradient(
     180deg,
     transparent 0%,
-    color-mix(in oklch, var(--color-primary) 8%, transparent) 50%,
+    color-mix(in oklab, var(--color-primary) 8%, transparent) 50%,
     transparent 100%
   );
   mix-blend-mode: overlay;
@@ -1533,7 +1737,7 @@ dialog.modal .modal-box {
   gap: 0.4rem;
   overflow-x: auto;
   scrollbar-width: thin;
-  scrollbar-color: color-mix(in oklch, var(--color-base-content) 25%, transparent) transparent;
+  scrollbar-color: color-mix(in oklab, var(--color-base-content) 25%, transparent) transparent;
   padding: 0.1rem 0.1rem 0.35rem;
   margin: 0 -0.1rem -0.35rem;
   scroll-snap-type: x proximity;
@@ -1543,7 +1747,7 @@ dialog.modal .modal-box {
   height: 4px;
 }
 .hud-control-bar-chips::-webkit-scrollbar-thumb {
-  background: color-mix(in oklch, var(--color-base-content) 25%, transparent);
+  background: color-mix(in oklab, var(--color-base-content) 25%, transparent);
   border-radius: 2px;
 }
 .hud-control-bar-actions {
@@ -1552,7 +1756,7 @@ dialog.modal .modal-box {
   gap: 0.6rem;
   flex-shrink: 0;
   padding-left: 0.6rem;
-  border-left: 1px solid color-mix(in oklch, var(--color-base-content) 12%, transparent);
+  border-left: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
 }
 
 /* Game chip — denser, monogram-style. */
@@ -1563,7 +1767,7 @@ dialog.modal .modal-box {
   gap: 0.45rem;
   padding: 0.3rem 0.7rem 0.3rem 0.45rem;
   background-color: var(--color-base-100);
-  border: 1px solid color-mix(in oklch, var(--color-base-content) 14%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 14%, transparent);
   border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -1591,7 +1795,7 @@ dialog.modal .modal-box {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: color-mix(in oklch, var(--color-base-content) 30%, transparent);
+  background: color-mix(in oklab, var(--color-base-content) 30%, transparent);
   transition:
     background 0.15s ease,
     box-shadow 0.15s ease;
@@ -1603,18 +1807,50 @@ dialog.modal .modal-box {
 }
 .hud-game-chip[data-active="true"] {
   border-color: var(--game-accent);
-  background: color-mix(in oklch, var(--game-accent) 8%, var(--color-base-100));
+  background: color-mix(in oklab, var(--game-accent) 8%, var(--color-base-100));
 }
 .hud-game-chip[data-active="true"] .hud-game-chip-dot {
   background: var(--game-accent);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--game-accent) 25%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--game-accent) 25%, transparent);
 }
 @media (max-width: 640px) {
+  /* Phones: a side-scrolling strip hid two thirds of the games. Unwrap the
+     chip row (display: contents) so every chip and the two actions flow
+     through the bar together and wrap onto as many rows as they need. The
+     chips go icon-only: on/off still reads from the solid accent border and
+     tint against the dashed, faded off state; the name stays in the title
+     and, clipped rather than removed, in the accessible name. */
+  .hud-control-bar {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.5rem 0.6rem;
+  }
+  .hud-control-bar-chips {
+    display: contents;
+  }
+  .hud-control-bar-actions {
+    margin-left: auto;
+    padding-left: 0.5rem;
+    gap: 0.5rem;
+  }
   .hud-game-chip-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .hud-game-chip .hud-game-chip-dot {
     display: none;
   }
   .hud-game-chip {
-    padding: 0.3rem 0.45rem;
+    padding: 0.3rem;
+  }
+  .hud-game-chip .hud-logo-sm {
+    width: 1.5rem;
+    height: 1.5rem;
   }
 }
 
@@ -1646,11 +1882,23 @@ dialog.modal .modal-box {
   outline-offset: 2px;
 }
 @media (max-width: 640px) {
-  .hud-tune-btn span {
-    display: none;
+  /* Icon-only on phones; the label stays in the accessibility tree. */
+  .hud-tune-btn span,
+  .hud-today-btn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
   }
-  .hud-tune-btn {
+  .hud-tune-btn,
+  .hud-today-btn {
     padding: 0.4rem;
+    min-width: 2rem;
+    min-height: 2rem;
+    justify-content: center;
   }
 }
 
@@ -1666,7 +1914,7 @@ dialog.modal .modal-box {
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  border: 1px solid color-mix(in oklch, var(--color-base-content) 28%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 28%, transparent);
   border-radius: 0.125rem;
   cursor: pointer;
 }
@@ -1679,9 +1927,6 @@ dialog.modal .modal-box {
   outline-offset: 2px;
 }
 @media (max-width: 640px) {
-  .hud-today-btn span {
-    display: none;
-  }
   .hud-today-btn {
     padding: 0.4rem;
   }
@@ -1717,7 +1962,7 @@ dialog.modal .modal-box {
   width: min(28rem, 100vw);
   max-width: 100vw;
   background: var(--color-base-100);
-  border-left: 1px solid color-mix(in oklch, var(--color-base-content) 16%, transparent);
+  border-left: 1px solid color-mix(in oklab, var(--color-base-content) 16%, transparent);
   box-shadow: -16px 0 40px -12px rgba(0, 0, 0, 0.35);
   padding: 1rem 1rem 2rem;
   overflow-y: auto;
@@ -1746,7 +1991,7 @@ dialog.modal .modal-box {
   justify-content: space-between;
   gap: 1rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid color-mix(in oklch, var(--color-base-content) 10%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
   margin-bottom: 1rem;
 }
 .hud-drawer-close {
@@ -1756,7 +2001,7 @@ dialog.modal .modal-box {
   width: 2rem;
   height: 2rem;
   background: var(--color-base-200);
-  border: 1px solid color-mix(in oklch, var(--color-base-content) 14%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 14%, transparent);
   border-radius: 0.125rem;
   color: var(--color-base-content);
   cursor: pointer;
@@ -1809,7 +2054,7 @@ body.drawer-open {
   transition: background-color 0.15s ease;
 }
 .hud-fixtures-card-switch:hover {
-  background: color-mix(in oklch, var(--color-base-content) 6%, transparent);
+  background: color-mix(in oklab, var(--color-base-content) 6%, transparent);
 }
 .hud-fixtures-card-switch-label {
   font-family: var(--font-mono);
@@ -1834,7 +2079,7 @@ body.drawer-open {
   border-color: var(--game-accent);
 }
 .hud-fixtures-card.is-off .hud-fixtures-card-switch-label {
-  color: color-mix(in oklch, var(--color-base-content) 45%, transparent);
+  color: color-mix(in oklab, var(--color-base-content) 45%, transparent);
 }
 .hud-fixtures-card.is-off .hud-game-module-body {
   display: none;
@@ -1867,10 +2112,11 @@ body.drawer-open {
   content: "";
   flex: 1;
   height: 1px;
-  background: color-mix(in oklch, var(--color-primary) 60%, transparent);
+  background: color-mix(in oklab, var(--color-primary) 60%, transparent);
 }
 .hud-now-divider .hud-label {
   color: var(--color-primary);
+  opacity: 1;
 }
 
 @media (max-width: 640px) {
@@ -1891,9 +2137,9 @@ body.drawer-open {
   align-items: center;
   gap: 0.6rem;
   padding: 0.5rem 0.75rem;
-  border: 1px solid color-mix(in oklch, var(--color-base-content) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
   border-radius: 0.125rem;
-  background: color-mix(in oklch, var(--color-base-100) 92%, transparent);
+  background: color-mix(in oklab, var(--color-base-100) 92%, transparent);
 }
 .hud-cal-monthlabel {
   display: flex;
@@ -1910,7 +2156,7 @@ body.drawer-open {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   background: transparent;
-  border: 1px solid color-mix(in oklch, var(--color-base-content) 20%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 20%, transparent);
   color: inherit;
   padding: 0.35rem 0.7rem;
   border-radius: 0.125rem;
@@ -1928,8 +2174,8 @@ body.drawer-open {
 }
 .hud-cal-navbtn:hover:not([disabled]),
 .hud-cal-today:hover {
-  background: color-mix(in oklch, var(--color-primary) 14%, transparent);
-  border-color: color-mix(in oklch, var(--color-primary) 50%, transparent);
+  background: color-mix(in oklab, var(--color-primary) 14%, transparent);
+  border-color: color-mix(in oklab, var(--color-primary) 50%, transparent);
 }
 .hud-cal-navbtn[disabled] {
   opacity: 0.3;
@@ -1940,8 +2186,8 @@ body.drawer-open {
   display: grid;
   grid-template-columns: 2.5rem repeat(7, minmax(0, 1fr));
   gap: 1px;
-  background: color-mix(in oklch, var(--color-base-content) 12%, transparent);
-  border: 1px solid color-mix(in oklch, var(--color-base-content) 12%, transparent);
+  background: color-mix(in oklab, var(--color-base-content) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
 }
 .hud-cal-weekhead,
 .hud-cal-weekrow {
@@ -1953,7 +2199,7 @@ body.drawer-open {
   font-size: 0.6875rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  opacity: 0.6;
+  color: var(--hud-muted);
   padding: 0.4rem 0.5rem;
   background: var(--color-base-100);
   text-align: center;
@@ -1962,7 +2208,7 @@ body.drawer-open {
   font-family: var(--font-mono);
   font-size: 0.625rem;
   letter-spacing: 0.1em;
-  opacity: 0.45;
+  color: var(--hud-muted);
   background: var(--color-base-100);
   display: flex;
   align-items: flex-start;
@@ -1986,14 +2232,15 @@ body.drawer-open {
     box-shadow 120ms ease;
 }
 .hud-cal-day:hover:not([disabled]) {
-  background: color-mix(in oklch, var(--color-primary) 6%, var(--color-base-100));
-  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--color-primary) 40%, transparent);
+  background: color-mix(in oklab, var(--color-primary) 6%, var(--color-base-100));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 40%, transparent);
 }
 .hud-cal-day-out {
-  background: color-mix(in oklch, var(--color-base-200) 60%, var(--color-base-100));
+  background: var(--color-base-200);
 }
 .hud-cal-day-out .hud-cal-daynum {
-  opacity: 0.35;
+  color: var(--hud-muted);
+  font-weight: 500;
 }
 .hud-cal-day-today .hud-cal-daynum {
   color: var(--color-primary);
@@ -2004,7 +2251,7 @@ body.drawer-open {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  box-shadow: inset 0 0 0 2px color-mix(in oklch, var(--color-primary) 60%, transparent);
+  box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--color-primary) 60%, transparent);
 }
 .hud-cal-day-empty {
   cursor: default;
@@ -2030,16 +2277,20 @@ body.drawer-open {
   align-items: center;
   gap: 0.3rem;
   padding: 0.1rem 0.3rem;
-  border-left: 2px solid color-mix(in oklch, var(--game-accent) 75%, transparent);
-  background: color-mix(in oklch, var(--game-accent) 12%, transparent);
+  border-left: 2px solid color-mix(in oklab, var(--game-accent) 75%, transparent);
+  background: color-mix(in oklab, var(--game-accent) 12%, transparent);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* Played matches recede by colour, not opacity, so their text still clears
+   4.5:1: muted ink on a fainter tint with a half-strength bar. */
 .hud-cal-chip[data-status="finished"],
 .hud-cal-chip[data-status="cancelled"],
 .hud-cal-chip[data-status="forfeit"] {
-  opacity: 0.55;
+  color: var(--hud-muted);
+  background: color-mix(in oklab, var(--game-accent) 5%, transparent);
+  border-left-color: color-mix(in oklab, var(--game-accent) 40%, transparent);
 }
 .hud-cal-chip[data-status="cancelled"] .hud-cal-chip-text,
 .hud-cal-chip[data-status="forfeit"] .hud-cal-chip-text {
@@ -2047,7 +2298,8 @@ body.drawer-open {
 }
 .hud-cal-chip-time {
   flex-shrink: 0;
-  opacity: 0.65;
+  color: var(--hud-muted);
+  font-feature-settings: "tnum";
 }
 .hud-cal-chip-text {
   overflow: hidden;
@@ -2058,8 +2310,7 @@ body.drawer-open {
 .hud-cal-chip-more {
   border-left-color: transparent;
   background: transparent;
-  opacity: 0.6;
-  font-style: italic;
+  color: var(--hud-muted);
   padding-left: 0.4rem;
 }
 
@@ -2072,7 +2323,7 @@ body.drawer-open {
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: color-mix(in oklch, #000 65%, transparent);
+  background: color-mix(in oklab, #000 65%, transparent);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
 }
@@ -2081,7 +2332,7 @@ body.drawer-open {
 }
 .hud-cal-modal-card {
   background: var(--color-base-100);
-  border: 1px solid color-mix(in oklch, var(--color-base-content) 20%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 20%, transparent);
   border-radius: 0.125rem;
   width: 100%;
   max-width: 48rem;
@@ -2095,7 +2346,7 @@ body.drawer-open {
   align-items: flex-start;
   justify-content: space-between;
   padding: 1rem 1rem 0.75rem;
-  border-bottom: 1px solid color-mix(in oklch, var(--color-base-content) 12%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
 }
 .hud-cal-modal-body {
   padding: 0.75rem 1rem 1rem;
@@ -2125,4 +2376,118 @@ body.drawer-open {
     padding: 0.05rem 0.25rem;
     justify-content: center;
   }
+  /* "+3 more" becomes "+3" so it fits a phone-width cell. */
+  .hud-cal-more-word {
+    display: none;
+  }
+  .hud-cal-chip-more {
+    padding-left: 0.25rem;
+    text-overflow: clip;
+  }
+}
+
+/* ============================================================================
+   Reduced motion: keep every state change, drop the travel and the loops.
+   Live/ongoing still read as live through the red status chip; the drawer and
+   cards appear in place instead of sliding.
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .card {
+    animation: none;
+  }
+  .hud-match[data-status="live"]::before,
+  .hud-match[data-status="ongoing"]::before {
+    animation: none;
+    box-shadow: 0 0 14px 0 var(--game-accent);
+  }
+  .hud-status-ongoing::before,
+  .hud-status-live::before,
+  .hud-caret::after {
+    animation: none;
+  }
+  .hud-drawer {
+    transition: visibility 0s linear 0.01s;
+  }
+  .hud-drawer.is-open {
+    transition: none;
+  }
+  .hud-game-chip:hover,
+  .hud-tune-btn:hover {
+    transform: none;
+  }
+  .loading.loading-spinner,
+  .loading-spinner {
+    animation-duration: 2.4s;
+  }
+}
+
+/* The skip link focuses <main>; it needs no ring of its own. */
+#page-content:focus {
+  outline: none;
+}
+
+/* Tier help: a real button so keyboard users can reach the tooltip too. */
+.hud-help-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0.125rem;
+  color: var(--color-info);
+  cursor: help;
+}
+
+/* Month arrows are drawn icons; centre them in the button. */
+.hud-cal-navbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  min-height: 2rem;
+}
+
+/* Inline status text (export dialog). Uses the status code, which clears 4.5:1
+   in both themes; DaisyUI's text-success/text-error do not on paper. */
+.hud-text-ok {
+  color: var(--status-final);
+}
+.hud-text-error {
+  color: var(--status-live);
+}
+
+/* Export dialog feed URL: the terminal input, a size down so a full feed URL
+   fits on one line. Its classes live in JS, which Tailwind never scans. */
+.hud-url-input {
+  font-size: 0.75rem;
+}
+
+/* Remove button on a selected league/team pill: a 24px target drawn into the
+   pill's padding so the pill itself doesn't grow. */
+.hud-pill-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: -0.35rem -0.4rem -0.35rem -0.15rem;
+  padding: 0.3rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0.125rem;
+  color: var(--hud-muted);
+  cursor: pointer;
+}
+.hud-pill-x > svg {
+  width: 100%;
+  height: 100%;
+}
+.hud-pill-x:hover {
+  color: var(--color-secondary);
 }

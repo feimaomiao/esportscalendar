@@ -210,6 +210,7 @@
 		if (!drawer) return;
 		drawer.setAttribute('aria-hidden', 'false');
 		drawer.classList.add('is-open');
+		window.setOverlayInert?.(drawer, true);
 		if (backdrop) {
 			// A close still fading out must not hide the backdrop after this open.
 			clearTimeout(backdropHideTimer);
@@ -224,6 +225,7 @@
 		if (!drawer) return;
 		drawer.setAttribute('aria-hidden', 'true');
 		drawer.classList.remove('is-open');
+		window.setOverlayInert?.(drawer, false);
 		if (backdrop) {
 			backdrop.classList.remove('is-open');
 			backdropHideTimer = setTimeout(() => {
@@ -534,9 +536,14 @@
 					const hidden = bucket.length - 4;
 					const more = document.createElement('span');
 					more.className = 'hud-cal-chip hud-cal-chip-more';
-					// Mirror overflowLabel in calendar-page.templ — small counts
-					// shown verbatim, anything past 5 caps at "5+ more".
-					more.textContent = hidden > 5 ? '5+ more' : `${hidden} more`;
+					// Mirror overflowCount in calendar-page.templ — "+N" for small
+					// counts, "5+" past 5; the " more" word hides on phones.
+					const count = document.createElement('span');
+					count.textContent = hidden > 5 ? '5+' : `+${hidden}`;
+					const word = document.createElement('span');
+					word.className = 'hud-cal-more-word';
+					word.textContent = ' more';
+					more.append(count, word);
 					chipsEl.appendChild(more);
 				}
 			}
@@ -551,7 +558,8 @@
 				cell.removeAttribute('aria-disabled');
 				cell.classList.remove('hud-cal-day-empty');
 				const niceDate = new Date(`${dateKey}T00:00:00`).toDateString();
-				cell.setAttribute('aria-label', `${niceDate} — ${bucket.length} matches`);
+				const noun = bucket.length === 1 ? 'match' : 'matches';
+				cell.setAttribute('aria-label', `${niceDate}, ${bucket.length} ${noun}`);
 			}
 		});
 
@@ -577,6 +585,7 @@
 			year: 'numeric',
 		});
 		dayModal.hidden = false;
+		window.setOverlayInert?.(dayModal, true);
 		document.body.classList.add('drawer-open');
 		window.convertMatchTimesIn?.(dayModalBody);
 		setTimeout(() => dayModalClose?.focus(), 50);
@@ -584,6 +593,7 @@
 	function closeDayModal() {
 		if (!dayModal) return;
 		dayModal.hidden = true;
+		window.setOverlayInert?.(dayModal, false);
 		dayModalBody.innerHTML = '';
 		document.body.classList.remove('drawer-open');
 		if (lastDayTrigger && document.body.contains(lastDayTrigger)) {

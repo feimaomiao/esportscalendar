@@ -48,7 +48,7 @@ templ CalendarPageInner(games []Option, year int, month int, minYear int, minMon
 							}
 						</div>
 						<div class="hud-control-bar-actions">
-							<label class="hud-mono text-xs uppercase tracking-widest flex items-center gap-2 cursor-pointer">
+							<label class="hud-scores-toggle hud-mono text-xs uppercase tracking-widest flex items-center gap-2 cursor-pointer">
 								<input
 									type="checkbox"
 									id="calendar-hide-scores"
@@ -57,7 +57,7 @@ templ CalendarPageInner(games []Option, year int, month int, minYear int, minMon
 										checked
 									}
 								/>
-								<span class="hidden sm:inline">Spoiler</span>
+								<span class="hud-sr-only-mobile">Hide scores</span>
 							</label>
 							<button type="button" id="calendar-tune-open" class="hud-tune-btn" aria-haspopup="dialog" aria-controls="calendar-drawer">
 								<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
@@ -75,7 +75,11 @@ templ CalendarPageInner(games []Option, year int, month int, minYear int, minMon
 							aria-label="Previous month"
 							data-min-year={ strconv.Itoa(minYear) }
 							data-min-month={ strconv.Itoa(minMonth) }
-						>&lt;</button>
+						>
+							<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"></path>
+							</svg>
+						</button>
 						<div class="hud-cal-monthlabel">
 							<span class="hud-display text-lg" id="calendar-month-label">{ monthLabel(year, month) }</span>
 							<span class="hud-mono text-xs opacity-60" id="calendar-month-iso" data-year={ strconv.Itoa(year) } data-month={ strconv.Itoa(month) }>{ monthISO(year, month) }</span>
@@ -87,8 +91,12 @@ templ CalendarPageInner(games []Option, year int, month int, minYear int, minMon
 							aria-label="Next month"
 							data-max-year={ strconv.Itoa(maxYear) }
 							data-max-month={ strconv.Itoa(maxMonth) }
-						>&gt;</button>
-						<button type="button" id="calendar-today" class="hud-cal-today" aria-label="Jump to today">Today</button>
+						>
+							<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
+							</svg>
+						</button>
+						<button type="button" id="calendar-today" class="hud-cal-today">Today</button>
 					</div>
 					<div id="calendar-content" class="mt-4">
 						@CalendarMonthGrid(year, month, matches, hideScores)
@@ -114,13 +122,13 @@ templ CalendarPageInner(games []Option, year int, month int, minYear int, minMon
 			</div>
 		</div>
 	</div>
-	<aside id="calendar-drawer" class="hud-drawer" aria-hidden="true" role="dialog" aria-label="Tune leagues and teams" tabindex="-1">
+	<div id="calendar-drawer" class="hud-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="calendar-drawer-title" tabindex="-1">
 		<div class="hud-drawer-head">
 			<div>
 				<span class="hud-label">{ "// tune" }</span>
-				<h2 class="hud-display text-xl mt-1">Leagues &amp; Teams</h2>
+				<h2 id="calendar-drawer-title" class="hud-display text-xl mt-1">Leagues &amp; Teams</h2>
 			</div>
-			<button type="button" id="calendar-tune-close" class="hud-drawer-close" aria-label="Close">
+			<button type="button" id="calendar-tune-close" class="hud-drawer-close" aria-label="Close tune drawer">
 				<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
 					<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
 				</svg>
@@ -147,7 +155,7 @@ templ CalendarPageInner(games []Option, year int, month int, minYear int, minMon
 				</div>
 			}
 		</div>
-	</aside>
+	</div>
 	<div id="calendar-backdrop" class="hud-drawer-backdrop" hidden></div>
 	<div id="calendar-day-modal" class="hud-cal-modal" role="dialog" aria-modal="true" aria-labelledby="calendar-day-modal-title" hidden>
 		<div class="hud-cal-modal-card">
@@ -156,7 +164,7 @@ templ CalendarPageInner(games []Option, year int, month int, minYear int, minMon
 					<span class="hud-label">{ "// day" }</span>
 					<h2 id="calendar-day-modal-title" class="hud-display text-xl mt-1">—</h2>
 				</div>
-				<button type="button" id="calendar-day-modal-close" class="hud-drawer-close" aria-label="Close">
+				<button type="button" id="calendar-day-modal-close" class="hud-drawer-close" aria-label="Close day view">
 					<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
 						<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
 					</svg>
@@ -175,16 +183,19 @@ templ CalendarPageInner(games []Option, year int, month int, minYear int, minMon
 // HUDMatchRow markup the modal uses on day-click.
 templ CalendarMonthGrid(year int, month int, matches []dbtypes.GetFutureMatchesBySelectionsRow, hideScores bool) {
 	{{ days, byDay := buildMonthGrid(year, month, matches) }}
-	<div class="hud-cal-grid" role="grid" aria-label={ monthLabel(year, month) }>
-		<div class="hud-cal-weekhead" role="row">
-			<div class="hud-cal-cwhead" role="columnheader">CW</div>
+	// Plain buttons in a visual grid, not an ARIA grid: role="gridcell" would
+	// strip the button role, and a grid promises arrow-key navigation we don't
+	// implement. Each enabled day's label carries its own date and count.
+	<div class="hud-cal-grid" role="group" aria-label={ monthLabel(year, month) }>
+		<div class="hud-cal-weekhead" aria-hidden="true">
+			<div class="hud-cal-cwhead">CW</div>
 			for _, label := range []string{"MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"} {
-				<div class="hud-cal-dayhead" role="columnheader">{ label }</div>
+				<div class="hud-cal-dayhead">{ label }</div>
 			}
 		</div>
 		for weekIdx := 0; weekIdx < len(days)/7; weekIdx++ {
-			<div class="hud-cal-weekrow" role="row">
-				<div class="hud-cal-cw" role="rowheader">{ "CW " + strconv.Itoa(isoWeekOf(days[weekIdx*7])) }</div>
+			<div class="hud-cal-weekrow">
+				<div class="hud-cal-cw" aria-hidden="true">{ "CW " + strconv.Itoa(isoWeekOf(days[weekIdx*7])) }</div>
 				for col := 0; col < 7; col++ {
 					{{ d := days[weekIdx*7+col] }}
 					{{ dayMatches := byDay[dayKey(d)] }}
@@ -216,14 +227,13 @@ templ CalendarDayCell(day time.Time, anchorMonth int, matches []dbtypes.GetFutur
 	<button
 		type="button"
 		class={ calendarDayClass(inMonth, isToday, len(matches)) }
-		role="gridcell"
 		data-date={ dayKey(day) }
 		data-match-count={ strconv.Itoa(len(matches)) }
 		if len(matches) == 0 {
 			disabled
 			aria-disabled="true"
 		} else {
-			aria-label={ fmt.Sprintf("%s — %d matches", day.Format("Mon Jan 2 2006"), len(matches)) }
+			aria-label={ dayCellLabel(day, len(matches)) }
 		}
 	>
 		<span class="hud-cal-daynum">{ strconv.Itoa(day.Day()) }</span>
@@ -243,7 +253,7 @@ templ CalendarDayCell(day time.Time, anchorMonth int, matches []dbtypes.GetFutur
 				</span>
 			}
 			if len(matches) > calendarChipsPerDay {
-				<span class="hud-cal-chip hud-cal-chip-more">{ overflowLabel(len(matches) - calendarChipsPerDay) }</span>
+				<span class="hud-cal-chip hud-cal-chip-more"><span>{ overflowCount(len(matches) - calendarChipsPerDay) }</span><span class="hud-cal-more-word">{ " more" }</span></span>
 			}
 		</div>
 	</button>
@@ -353,17 +363,28 @@ func teamShort(acronym, name pgtype.Text) string {
 const calendarChipsPerDay = 4
 
 // overflowChipMaxExact is the largest hidden-match count we render verbatim
-// ("5 more"). Past it, the chip caps at "5+ more" so a 50-match day doesn't
+// ("+5 more"). Past it, the chip caps at "5+ more" so a 50-match day doesn't
 // show "+46 more" and dwarf the chips above it. Mirror this in calendar.js.
 const overflowChipMaxExact = 5
 
-// overflowLabel formats the trailing "+N more" chip. Shared by templ and
-// (mirrored in) calendar.js so the initial paint matches the rebucketed view.
-func overflowLabel(hidden int) string {
+// overflowCount formats the count part of the trailing overflow chip: "+N",
+// or "5+" past the cap. The " more" word is a separate span that phones hide.
+// Mirrored in calendar.js so the initial paint matches the rebucketed view.
+func overflowCount(hidden int) string {
 	if hidden > overflowChipMaxExact {
-		return fmt.Sprintf("%d+ more", overflowChipMaxExact)
+		return fmt.Sprintf("%d+", overflowChipMaxExact)
 	}
-	return fmt.Sprintf("%d more", hidden)
+	return fmt.Sprintf("+%d", hidden)
+}
+
+// dayCellLabel is the accessible name of a day button, e.g.
+// "Mon Dec 14 2026, 5 matches". Mirrored in calendar.js.
+func dayCellLabel(day time.Time, count int) string {
+	noun := "matches"
+	if count == 1 {
+		noun = "match"
+	}
+	return fmt.Sprintf("%s, %d %s", day.Format("Mon Jan 2 2006"), count, noun)
 }
 
 // visibleMatches returns at most calendarChipsPerDay rows. Used in the templ

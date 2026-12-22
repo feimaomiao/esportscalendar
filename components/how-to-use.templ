@@ -20,7 +20,7 @@ templ HowToUsePage() {
 								</div>
 								<div class="hud-game-module-body">
 									<p>
-										Each game has a chip above the calendar grid. Click to turn it on. The grid then fills with upcoming matches for everything you switched on.
+										Each game has a chip above the calendar grid, and every game starts switched on. Click a chip to switch that game off, or back on. The grid shows matches for every game that's on.
 									</p>
 									<div class="hud-alert hud-alert-info mt-3">
 										@IconInfo("stroke-current shrink-0 w-5 h-5")
@@ -41,7 +41,7 @@ templ HowToUsePage() {
 									<ul class="mt-3 space-y-2">
 										<li class="flex items-start gap-3">
 											<span class="hud-mono text-primary text-xs mt-1">›</span>
-											<div><strong class="hud-mono uppercase tracking-wider text-sm">Leagues</strong> — type to search; only matches in those leagues show up</div>
+											<div><strong class="hud-mono uppercase tracking-wider text-sm">Leagues</strong> — type to search; matches in those leagues show up, plus anything the tier slider pulls in</div>
 										</li>
 										<li class="flex items-start gap-3">
 											<span class="hud-mono text-primary text-xs mt-1">›</span>
@@ -49,7 +49,7 @@ templ HowToUsePage() {
 										</li>
 										<li class="flex items-start gap-3">
 											<span class="hud-mono text-primary text-xs mt-1">›</span>
-											<div><strong class="hud-mono uppercase tracking-wider text-sm">Tier</strong> — Tier S is the top; "All" keeps qualifiers and lower brackets in</div>
+											<div><strong class="hud-mono uppercase tracking-wider text-sm">Tier</strong> — adds whole tiers on top of your picks. S is the top; each step right adds the next tier down (A, B, C, D). OFF shows only your leagues and teams</div>
 										</li>
 									</ul>
 								</div>
@@ -80,9 +80,8 @@ templ HowToUsePage() {
 									<p class="mb-4">
 										Paste the URL into any calendar app that supports subscribing to a .ics link. Don't import — subscribe, so it stays in sync.
 									</p>
-									<label class="hud-collapse">
-										<input type="checkbox"/>
-										<span class="hud-collapse-title">Apple Calendar (macOS / iOS)</span>
+									<details class="hud-collapse">
+										<summary class="hud-collapse-title">Apple Calendar (macOS / iOS)</summary>
 										<div class="hud-collapse-content">
 											<ol class="list-decimal list-inside space-y-2 mt-2 text-sm">
 												<li>Copy the feed URL</li>
@@ -92,10 +91,9 @@ templ HowToUsePage() {
 												<li>Pick a name and color if you want</li>
 											</ol>
 										</div>
-									</label>
-									<label class="hud-collapse">
-										<input type="checkbox"/>
-										<span class="hud-collapse-title">Google Calendar</span>
+									</details>
+									<details class="hud-collapse">
+										<summary class="hud-collapse-title">Google Calendar</summary>
 										<div class="hud-collapse-content">
 											<ol class="list-decimal list-inside space-y-2 mt-2 text-sm">
 												<li>Copy the feed URL</li>
@@ -104,10 +102,9 @@ templ HowToUsePage() {
 												<li>Paste the URL and click <strong>Add calendar</strong></li>
 											</ol>
 										</div>
-									</label>
-									<label class="hud-collapse">
-										<input type="checkbox"/>
-										<span class="hud-collapse-title">Outlook</span>
+									</details>
+									<details class="hud-collapse">
+										<summary class="hud-collapse-title">Outlook</summary>
 										<div class="hud-collapse-content">
 											<ol class="list-decimal list-inside space-y-2 mt-2 text-sm">
 												<li>Copy the feed URL</li>
@@ -116,7 +113,7 @@ templ HowToUsePage() {
 												<li>Paste the URL, name it, then <strong>Import</strong></li>
 											</ol>
 										</div>
-									</label>
+									</details>
 								</div>
 							</div>
 							<!-- Notes -->

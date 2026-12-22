@@ -39,7 +39,7 @@ templ FixturesPageInner(games []Option, matches []dbtypes.GetFutureMatchesBySele
 							}
 						</div>
 						<div class="hud-control-bar-actions">
-							<label class="hud-mono text-xs uppercase tracking-widest flex items-center gap-2 cursor-pointer">
+							<label class="hud-scores-toggle hud-mono text-xs uppercase tracking-widest flex items-center gap-2 cursor-pointer">
 								<input
 									type="checkbox"
 									id="fixtures-hide-scores"
@@ -48,9 +48,9 @@ templ FixturesPageInner(games []Option, matches []dbtypes.GetFutureMatchesBySele
 										checked
 									}
 								/>
-								<span class="hidden sm:inline">Spoiler</span>
+								<span class="hud-sr-only-mobile">Hide scores</span>
 							</label>
-							<button type="button" id="fixtures-today" class="hud-today-btn" aria-label="Go to today">
+							<button type="button" id="fixtures-today" class="hud-today-btn">
 								<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
 									<path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"></path>
 									<circle cx="12" cy="15" r="1.5" fill="currentColor" stroke="none"></circle>
@@ -72,13 +72,13 @@ templ FixturesPageInner(games []Option, matches []dbtypes.GetFutureMatchesBySele
 			</div>
 		</div>
 	</div>
-	<aside id="fixtures-drawer" class="hud-drawer" aria-hidden="true" role="dialog" aria-label="Tune leagues and teams" tabindex="-1">
+	<div id="fixtures-drawer" class="hud-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="fixtures-drawer-title" tabindex="-1">
 		<div class="hud-drawer-head">
 			<div>
 				<span class="hud-label">{ "// tune" }</span>
-				<h2 class="hud-display text-xl mt-1">Leagues &amp; Teams</h2>
+				<h2 id="fixtures-drawer-title" class="hud-display text-xl mt-1">Leagues &amp; Teams</h2>
 			</div>
-			<button type="button" id="fixtures-tune-close" class="hud-drawer-close" aria-label="Close">
+			<button type="button" id="fixtures-tune-close" class="hud-drawer-close" aria-label="Close tune drawer">
 				<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
 					<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
 				</svg>
@@ -105,7 +105,7 @@ templ FixturesPageInner(games []Option, matches []dbtypes.GetFutureMatchesBySele
 				</div>
 			}
 		</div>
-	</aside>
+	</div>
 	<div id="fixtures-backdrop" class="hud-drawer-backdrop" hidden></div>
 	<script src="/static/js/game-selection.js"></script>
 	<script src="/static/js/fixtures.js"></script>
@@ -113,11 +113,9 @@ templ FixturesPageInner(games []Option, matches []dbtypes.GetFutureMatchesBySele
 
 templ FixturesMatchList(matches []dbtypes.GetFutureMatchesBySelectionsRow, hideScores bool, pastIndex int, ongoingIndex int) {
 	if len(matches) == 0 {
-		<div class="border border-warning/40 bg-warning/10 px-4 py-3 rounded-sm flex items-center gap-3" role="alert">
-			<svg xmlns="http://www.w3.org/2000/svg" class="stroke-warning shrink-0 h-5 w-5" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
-			</svg>
-			<span class="hud-mono text-sm">No matches found for current filter selection.</span>
+		<div class="hud-alert hud-alert-warning" role="status">
+			@IconWarning("stroke-current shrink-0 w-5 h-5")
+			<span>No matches for these filters. Switch on more games above, or open Tune to widen the leagues, teams, or tier.</span>
 		</div>
 	} else {
 		<div class="flex flex-col gap-2">
